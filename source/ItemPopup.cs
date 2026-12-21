@@ -26,6 +26,11 @@ namespace C3AP_Client
         private Image relics = C3AP_Client.Properties.Resources.relicsapphire;
         private Image relicg = C3AP_Client.Properties.Resources.relicgold;
         private Image relicp = C3AP_Client.Properties.Resources.relicplatinum;
+        private Image bodyslam = C3AP_Client.Properties.Resources.bodyslam;
+        private Image doublejump = C3AP_Client.Properties.Resources.doublejump;
+        private Image tornadospin = C3AP_Client.Properties.Resources.tornadospin;
+        private Image bazooka = C3AP_Client.Properties.Resources.fruitbazooka;
+        private Image crashdash = C3AP_Client.Properties.Resources.speedshoes;
 
         private Queue<Tuple<long, string, string>> itemQueue = new Queue<Tuple<long, string, string>>();
         private System.Windows.Forms.Timer queueTimer = new System.Windows.Forms.Timer();
@@ -114,6 +119,8 @@ namespace C3AP_Client
             bool isRelicSapphireGemItem = APItemId >= 142069 && APItemId <= 142098;
             bool isRelicGoldGemItem = APItemId >= 142099 && APItemId <= 142128;
             bool isRelicPlatinumGemItem = APItemId >= 142129 && APItemId <= 142158;
+            bool isPowerUpItem = APItemId >= 142168 && APItemId <= 142172;
+            bool isGimmickItem = APItemId >= 142173 && APItemId <= 142180;
 
             if (isCrystalItem) { itemIcon.Image = cyrstal; }
             else if (isClearGemItem) { itemIcon.Image = cleargem; }
@@ -128,6 +135,14 @@ namespace C3AP_Client
             else if (isRelicSapphireGemItem) { itemIcon.Image = relics; }
             else if (isRelicGoldGemItem) { itemIcon.Image = relicg; }
             else if (isRelicPlatinumGemItem) { itemIcon.Image = relicp; }
+            else if (isPowerUpItem) 
+            {
+                if(APItemId == 142168) { itemIcon.Image = bodyslam; }
+                else if (APItemId == 142169) { itemIcon.Image = doublejump; }
+                else if (APItemId == 142170) { itemIcon.Image = tornadospin; }
+                else if (APItemId == 142171) { itemIcon.Image = bazooka; }
+                else if (APItemId == 142172) { itemIcon.Image = crashdash; }
+            }
         }
 
        

@@ -32,29 +32,27 @@ namespace C3AP_Client
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            dsstatus = new Label();
+            levelName = new Label();
             levelID = new Label();
-            timer1 = new System.Windows.Forms.Timer(components);
             regionLabel = new Label();
             crystal = new Label();
             crystalReserve = new Label();
             logBox = new RichTextBox();
-            button1 = new Button();
-            button2 = new Button();
+            con_btn = new Button();
             timer2 = new System.Windows.Forms.Timer(components);
             timer3 = new System.Windows.Forms.Timer(components);
-            portNumber = new TextBox();
             hostName = new TextBox();
             label1 = new Label();
             label2 = new Label();
             panelSettings = new Panel();
+            autologin = new CheckBox();
             tracker_btn = new Button();
             panel9 = new Panel();
             gameFilePath = new TextBox();
             panel1 = new Panel();
             duckFilePath = new TextBox();
             duckAutoStart = new CheckBox();
-            button6 = new Button();
+            save_btn = new Button();
             panel8 = new Panel();
             label4 = new Label();
             panel7 = new Panel();
@@ -70,6 +68,7 @@ namespace C3AP_Client
             button4 = new Button();
             commandBox = new TextBox();
             panel3 = new Panel();
+            apConnection = new PictureBox();
             duck_status = new PictureBox();
             btn_game = new Panel();
             btn_labelgame = new Label();
@@ -77,6 +76,10 @@ namespace C3AP_Client
             sharedPanel = new Panel();
             panel_gamestats = new Panel();
             panelGame = new Panel();
+            srelicCount = new Label();
+            hookLabel = new Label();
+            label8 = new Label();
+            label7 = new Label();
             panel13 = new Panel();
             maxboxCount = new Panel();
             pictureBox4 = new PictureBox();
@@ -99,8 +102,6 @@ namespace C3AP_Client
             wumpa = new Label();
             lives = new Label();
             aniID = new Label();
-            label6 = new Label();
-            label5 = new Label();
             gamePath = new Label();
             duckPath = new Label();
             latelevelId = new Label();
@@ -125,8 +126,7 @@ namespace C3AP_Client
             btn_labellog = new Label();
             btn_selectlog = new Panel();
             timer4 = new System.Windows.Forms.Timer(components);
-            waitTimer = new System.Windows.Forms.Timer(components);
-            waitTimer2 = new System.Windows.Forms.Timer(components);
+            gameCheck = new System.Windows.Forms.Timer(components);
             panelSettings.SuspendLayout();
             panel9.SuspendLayout();
             panel1.SuspendLayout();
@@ -136,6 +136,7 @@ namespace C3AP_Client
             panel5.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)apConnection).BeginInit();
             ((System.ComponentModel.ISupportInitialize)duck_status).BeginInit();
             btn_game.SuspendLayout();
             sharedPanel.SuspendLayout();
@@ -172,14 +173,15 @@ namespace C3AP_Client
             btn_log.SuspendLayout();
             SuspendLayout();
             // 
-            // dsstatus
+            // levelName
             // 
-            dsstatus.AutoSize = true;
-            dsstatus.Location = new Point(27, 28);
-            dsstatus.Name = "dsstatus";
-            dsstatus.Size = new Size(188, 15);
-            dsstatus.TabIndex = 0;
-            dsstatus.Text = "Duckstation Status: Is not Running";
+            levelName.AutoSize = true;
+            levelName.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            levelName.Location = new Point(27, 28);
+            levelName.Name = "levelName";
+            levelName.Size = new Size(111, 30);
+            levelName.TabIndex = 0;
+            levelName.Text = "LeveName";
             // 
             // levelID
             // 
@@ -189,11 +191,6 @@ namespace C3AP_Client
             levelID.Size = new Size(51, 15);
             levelID.TabIndex = 1;
             levelID.Text = "Level ID:";
-            // 
-            // timer1
-            // 
-            timer1.Interval = 1000;
-            timer1.Tick += timer1_Tick;
             // 
             // regionLabel
             // 
@@ -237,48 +234,25 @@ namespace C3AP_Client
             logBox.TabIndex = 6;
             logBox.Text = "This Archipelago Client is on pre-Alpha\nYou can play from NSTC [US] or PAL [EU]\n";
             // 
-            // button1
+            // con_btn
             // 
-            button1.BackColor = Color.FromArgb(50, 58, 75);
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button1.ForeColor = SystemColors.ButtonHighlight;
-            button1.Location = new Point(15, 139);
-            button1.Name = "button1";
-            button1.Size = new Size(261, 39);
-            button1.TabIndex = 7;
-            button1.Text = "Connect";
-            button1.UseVisualStyleBackColor = false;
-            button1.Click += button1_Click;
-            // 
-            // button2
-            // 
-            button2.Enabled = false;
-            button2.Location = new Point(122, 423);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 8;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
-            button2.Visible = false;
-            button2.Click += button2_Click;
+            con_btn.BackColor = Color.FromArgb(50, 58, 75);
+            con_btn.FlatAppearance.BorderSize = 0;
+            con_btn.FlatStyle = FlatStyle.Flat;
+            con_btn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            con_btn.ForeColor = SystemColors.ButtonHighlight;
+            con_btn.Location = new Point(15, 139);
+            con_btn.Name = "con_btn";
+            con_btn.Size = new Size(261, 39);
+            con_btn.TabIndex = 7;
+            con_btn.Text = "Connect";
+            con_btn.UseVisualStyleBackColor = false;
+            con_btn.Click += con_btn_Click;
             // 
             // timer2
             // 
             timer2.Interval = 1000;
             timer2.Tick += timer2_Tick;
-            // 
-            // portNumber
-            // 
-            portNumber.Enabled = false;
-            portNumber.Location = new Point(15, 423);
-            portNumber.MaxLength = 5;
-            portNumber.Name = "portNumber";
-            portNumber.PlaceholderText = "00000";
-            portNumber.Size = new Size(100, 23);
-            portNumber.TabIndex = 9;
-            portNumber.Visible = false;
             // 
             // hostName
             // 
@@ -318,25 +292,37 @@ namespace C3AP_Client
             // panelSettings
             // 
             panelSettings.BackColor = Color.FromArgb(23, 32, 46);
+            panelSettings.Controls.Add(autologin);
             panelSettings.Controls.Add(tracker_btn);
             panelSettings.Controls.Add(panel9);
             panelSettings.Controls.Add(panel1);
             panelSettings.Controls.Add(duckAutoStart);
-            panelSettings.Controls.Add(button6);
+            panelSettings.Controls.Add(save_btn);
             panelSettings.Controls.Add(panel8);
             panelSettings.Controls.Add(panel7);
             panelSettings.Controls.Add(panel6);
             panelSettings.Controls.Add(panel5);
-            panelSettings.Controls.Add(button2);
             panelSettings.Controls.Add(label3);
             panelSettings.Controls.Add(label1);
-            panelSettings.Controls.Add(button1);
+            panelSettings.Controls.Add(con_btn);
             panelSettings.Controls.Add(label2);
-            panelSettings.Controls.Add(portNumber);
             panelSettings.Location = new Point(0, 33);
             panelSettings.Name = "panelSettings";
             panelSettings.Size = new Size(0, 667);
             panelSettings.TabIndex = 16;
+            // 
+            // autologin
+            // 
+            autologin.AutoSize = true;
+            autologin.Enabled = false;
+            autologin.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            autologin.ForeColor = SystemColors.ButtonHighlight;
+            autologin.Location = new Point(15, 258);
+            autologin.Name = "autologin";
+            autologin.Size = new Size(105, 25);
+            autologin.TabIndex = 26;
+            autologin.Text = "Auto Login";
+            autologin.UseVisualStyleBackColor = true;
             // 
             // tracker_btn
             // 
@@ -345,13 +331,12 @@ namespace C3AP_Client
             tracker_btn.FlatStyle = FlatStyle.Flat;
             tracker_btn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             tracker_btn.ForeColor = SystemColors.ButtonHighlight;
-            tracker_btn.Location = new Point(15, 332);
+            tracker_btn.Location = new Point(15, 363);
             tracker_btn.Name = "tracker_btn";
             tracker_btn.Size = new Size(261, 39);
             tracker_btn.TabIndex = 25;
             tracker_btn.Text = "Open Tracker";
             tracker_btn.UseVisualStyleBackColor = false;
-            tracker_btn.Visible = false;
             tracker_btn.Click += openTracker;
             // 
             // panel9
@@ -405,29 +390,30 @@ namespace C3AP_Client
             // duckAutoStart
             // 
             duckAutoStart.AutoSize = true;
+            duckAutoStart.Enabled = false;
             duckAutoStart.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             duckAutoStart.ForeColor = SystemColors.ButtonHighlight;
-            duckAutoStart.Location = new Point(15, 256);
+            duckAutoStart.Location = new Point(15, 287);
             duckAutoStart.Name = "duckAutoStart";
             duckAutoStart.Size = new Size(138, 25);
             duckAutoStart.TabIndex = 22;
             duckAutoStart.Text = "Autostart Game";
             duckAutoStart.UseVisualStyleBackColor = true;
             // 
-            // button6
+            // save_btn
             // 
-            button6.BackColor = Color.FromArgb(50, 58, 75);
-            button6.FlatAppearance.BorderSize = 0;
-            button6.FlatStyle = FlatStyle.Flat;
-            button6.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button6.ForeColor = SystemColors.ButtonHighlight;
-            button6.Location = new Point(15, 287);
-            button6.Name = "button6";
-            button6.Size = new Size(261, 39);
-            button6.TabIndex = 21;
-            button6.Text = "Save Information";
-            button6.UseVisualStyleBackColor = false;
-            button6.Click += button6_Click;
+            save_btn.BackColor = Color.FromArgb(50, 58, 75);
+            save_btn.FlatAppearance.BorderSize = 0;
+            save_btn.FlatStyle = FlatStyle.Flat;
+            save_btn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            save_btn.ForeColor = SystemColors.ButtonHighlight;
+            save_btn.Location = new Point(15, 318);
+            save_btn.Name = "save_btn";
+            save_btn.Size = new Size(261, 39);
+            save_btn.TabIndex = 21;
+            save_btn.Text = "Save Information";
+            save_btn.UseVisualStyleBackColor = false;
+            save_btn.Click += button6_Click;
             // 
             // panel8
             // 
@@ -591,6 +577,7 @@ namespace C3AP_Client
             // 
             // panel3
             // 
+            panel3.Controls.Add(apConnection);
             panel3.Controls.Add(duck_status);
             panel3.Controls.Add(btn_game);
             panel3.Controls.Add(sharedPanel);
@@ -604,10 +591,20 @@ namespace C3AP_Client
             panel3.Size = new Size(530, 649);
             panel3.TabIndex = 16;
             // 
+            // apConnection
+            // 
+            apConnection.Image = Properties.Resources.ap_off;
+            apConnection.Location = new Point(397, 6);
+            apConnection.Name = "apConnection";
+            apConnection.Size = new Size(31, 31);
+            apConnection.SizeMode = PictureBoxSizeMode.Zoom;
+            apConnection.TabIndex = 27;
+            apConnection.TabStop = false;
+            // 
             // duck_status
             // 
             duck_status.Image = Properties.Resources.duckstation_off;
-            duck_status.Location = new Point(434, 9);
+            duck_status.Location = new Point(434, 6);
             duck_status.Name = "duck_status";
             duck_status.Size = new Size(31, 31);
             duck_status.SizeMode = PictureBoxSizeMode.Zoom;
@@ -670,6 +667,10 @@ namespace C3AP_Client
             // panelGame
             // 
             panelGame.BackColor = Color.FromArgb(36, 40, 47);
+            panelGame.Controls.Add(srelicCount);
+            panelGame.Controls.Add(hookLabel);
+            panelGame.Controls.Add(label8);
+            panelGame.Controls.Add(label7);
             panelGame.Controls.Add(panel13);
             panelGame.Controls.Add(panel12);
             panelGame.Controls.Add(panel11);
@@ -677,8 +678,6 @@ namespace C3AP_Client
             panelGame.Controls.Add(wumpa);
             panelGame.Controls.Add(lives);
             panelGame.Controls.Add(aniID);
-            panelGame.Controls.Add(label6);
-            panelGame.Controls.Add(label5);
             panelGame.Controls.Add(gamePath);
             panelGame.Controls.Add(duckPath);
             panelGame.Controls.Add(latelevelId);
@@ -686,11 +685,47 @@ namespace C3AP_Client
             panelGame.Controls.Add(regionLabel);
             panelGame.Controls.Add(crystal);
             panelGame.Controls.Add(crystalReserve);
-            panelGame.Controls.Add(dsstatus);
+            panelGame.Controls.Add(levelName);
             panelGame.Location = new Point(3, 3);
             panelGame.Name = "panelGame";
             panelGame.Size = new Size(518, 597);
             panelGame.TabIndex = 0;
+            // 
+            // srelicCount
+            // 
+            srelicCount.AutoSize = true;
+            srelicCount.Location = new Point(28, 354);
+            srelicCount.Name = "srelicCount";
+            srelicCount.Size = new Size(71, 15);
+            srelicCount.TabIndex = 23;
+            srelicCount.Text = "Relic Count:";
+            // 
+            // hookLabel
+            // 
+            hookLabel.AutoSize = true;
+            hookLabel.Location = new Point(28, 250);
+            hookLabel.Name = "hookLabel";
+            hookLabel.Size = new Size(50, 15);
+            hookLabel.TabIndex = 22;
+            hookLabel.Text = "Hook is:";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(27, 339);
+            label8.Name = "label8";
+            label8.Size = new Size(71, 15);
+            label8.TabIndex = 21;
+            label8.Text = "Gem Count:";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(27, 324);
+            label7.Name = "label7";
+            label7.Size = new Size(82, 15);
+            label7.TabIndex = 20;
+            label7.Text = "Crystal Count:";
             // 
             // panel13
             // 
@@ -919,24 +954,6 @@ namespace C3AP_Client
             aniID.TabIndex = 10;
             aniID.Text = "Level ID:";
             // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(27, 279);
-            label6.Name = "label6";
-            label6.Size = new Size(188, 15);
-            label6.TabIndex = 9;
-            label6.Text = "Duckstation Status: Is not Running";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(27, 294);
-            label5.Name = "label5";
-            label5.Size = new Size(188, 15);
-            label5.TabIndex = 8;
-            label5.Text = "Duckstation Status: Is not Running";
-            // 
             // gamePath
             // 
             gamePath.AutoSize = true;
@@ -1072,7 +1089,7 @@ namespace C3AP_Client
             // 
             // regionFlag
             // 
-            regionFlag.Location = new Point(471, 9);
+            regionFlag.Location = new Point(471, 6);
             regionFlag.Name = "regionFlag";
             regionFlag.Size = new Size(56, 31);
             regionFlag.SizeMode = PictureBoxSizeMode.Zoom;
@@ -1182,19 +1199,13 @@ namespace C3AP_Client
             // 
             // timer4
             // 
-            timer4.Enabled = true;
             timer4.Interval = 1000;
             timer4.Tick += timer4_Tick;
             // 
-            // waitTimer
+            // gameCheck
             // 
-            waitTimer.Interval = 30000;
-            waitTimer.Tick += waitTimer_Tick;
-            // 
-            // waitTimer2
-            // 
-            waitTimer2.Interval = 1000;
-            waitTimer2.Tick += waitTimer2_Tick;
+            gameCheck.Enabled = true;
+            gameCheck.Tick += gameCheck_Tick;
             // 
             // Form1
             // 
@@ -1227,6 +1238,7 @@ namespace C3AP_Client
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             panel3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)apConnection).EndInit();
             ((System.ComponentModel.ISupportInitialize)duck_status).EndInit();
             btn_game.ResumeLayout(false);
             btn_game.PerformLayout();
@@ -1276,18 +1288,15 @@ namespace C3AP_Client
 
         #endregion
 
-        private Label dsstatus;
+        private Label levelName;
         private Label levelID;
-        private System.Windows.Forms.Timer timer1;
         private Label regionLabel;
         private Label crystal;
         private Label crystalReserve;
         private RichTextBox logBox;
-        private Button button1;
-        private Button button2;
+        private Button con_btn;
         private System.Windows.Forms.Timer timer2;
         private System.Windows.Forms.Timer timer3;
-        private TextBox portNumber;
         private TextBox hostName;
         private Label label1;
         private Label label2;
@@ -1332,7 +1341,7 @@ namespace C3AP_Client
         private Panel panel8;
         private Label label4;
         private Panel panelLogColor;
-        private Button button6;
+        private Button save_btn;
         private Label latelevelId;
         private Panel panelReceivedColor;
         private Panel panelHintsColor;
@@ -1340,15 +1349,11 @@ namespace C3AP_Client
         private CheckBox duckAutoStart;
         private Label duckPath;
         private Label gamePath;
-        private System.Windows.Forms.Timer waitTimer;
-        private Label label6;
-        private Label label5;
         private Panel panel1;
         private TextBox duckFilePath;
         private Panel panel9;
         private TextBox gameFilePath;
         private Button tracker_btn;
-        private System.Windows.Forms.Timer waitTimer2;
         private Label aniID;
         private Label crates;
         private Label wumpa;
@@ -1371,5 +1376,12 @@ namespace C3AP_Client
         private PictureBox sboxp1;
         private Panel maxboxCount;
         private PictureBox boxCountp3;
+        private System.Windows.Forms.Timer gameCheck;
+        private CheckBox autologin;
+        private Label label7;
+        private Label label8;
+        private Label hookLabel;
+        private PictureBox apConnection;
+        private Label srelicCount;
     }
 }

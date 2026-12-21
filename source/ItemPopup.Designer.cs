@@ -72,6 +72,7 @@
             itemIcon.Location = new Point(22, 22);
             itemIcon.Name = "itemIcon";
             itemIcon.Size = new Size(75, 75);
+            itemIcon.SizeMode = PictureBoxSizeMode.Zoom;
             itemIcon.TabIndex = 0;
             itemIcon.TabStop = false;
             // 

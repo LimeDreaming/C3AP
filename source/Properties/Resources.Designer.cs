@@ -63,6 +63,26 @@ namespace C3AP_Client.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap ap_off {
+            get {
+                object obj = ResourceManager.GetObject("ap_off", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap ap_on {
+            get {
+                object obj = ResourceManager.GetObject("ap_on", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap bluegem {
             get {
                 object obj = ResourceManager.GetObject("bluegem", resourceCulture);
@@ -243,6 +263,16 @@ namespace C3AP_Client.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap cleargem_apchecked {
+            get {
+                object obj = ResourceManager.GetObject("cleargem_apchecked", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap cleargem_checked {
             get {
                 object obj = ResourceManager.GetObject("cleargem_checked", resourceCulture);
@@ -276,6 +306,16 @@ namespace C3AP_Client.Properties {
         internal static System.Drawing.Bitmap crystal {
             get {
                 object obj = ResourceManager.GetObject("crystal", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap crystal_apchecked {
+            get {
+                object obj = ResourceManager.GetObject("crystal_apchecked", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

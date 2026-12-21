@@ -1620,7 +1620,6 @@
             // update
             // 
             update.Enabled = true;
-            update.Interval = 5000;
             update.Tick += update_Tick;
             // 
             // Tracker
@@ -1641,6 +1640,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Name = "Tracker";
             Text = "Tracker";
+            Load += Tracker_Load;
             ((System.ComponentModel.ISupportInitialize)crystal_lvl1).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();

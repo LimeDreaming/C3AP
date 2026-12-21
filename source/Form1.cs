@@ -1,56 +1,30 @@
-using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using Archipelago.MultiClient.Net.Enums;
-using Archipelago.MultiClient.Net.Helpers;
-using Archipelago.MultiClient.Net.Models;
 using Archipelago.MultiClient.Net.Packets;
-using Newtonsoft.Json.Linq;
-using System;
+using C3APLibrary.Checks;
+using C3APLibrary.Variables;
 using System.Diagnostics;
-using System.Diagnostics.Metrics;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices;
 using System.Text.Json;
-using System.Windows.Forms;
-using static C3AP_Client.Checks;
-using static C3AP_Client.CrashData;
-using static C3AP_Client.CrystalBits;
-using static C3AP_Client.CrashDeathLink;
-using static C3AP_Client.DuckstationHook;
-using static C3AP_Client.GameConfig;
-using static C3AP_Client.GameData;
-using static C3AP_Client.Helpers.NativeMethods;
-using static C3AP_Client.Hook.Hook;
-using static C3AP_Client.Items;
-using static C3AP_Client.LevelData;
-using static C3AP_Client.Powerups;
-using static C3AP_Client.SearchReserved;
-using static C3AP_Client.SharedAdresses;
+using System.Text.RegularExpressions;
+using static C3APLibrary.APClient;
+using static C3APLibrary.Checks.Checks;
+using static C3APLibrary.Checks.GameCheck;
+using static C3APLibrary.Helpers.NativeMethods;
+using static C3APLibrary.Hook.Hook;
+using static C3APLibrary.LevelData;
+using static C3APLibrary.HookManager;
+using static C3APLibrary.RamAddresses;
+//using static C3APLibrary.CrashData;
+//using static C3AP_Client.CrashDeathLink;
+using static C3APLibrary.ReceiveItems;
+using static C3APLibrary.Variables.GlobalVariables;
+using static System.Collections.Specialized.BitVector32;
 using Timer = System.Windows.Forms.Timer;
 
 namespace C3AP_Client
 {
     public partial class Form1 : Form
     {
-        public static int Goal;
-        public static bool isAllUnlocked;
-        public static bool isPowerUp;
-        public static bool isDeathLink;
-        public static int deathRange;
-        public static int currentDeathCount;
-        public static DeathLinkService deathLinkService;
-        public static bool infiniteLives;
-        public static bool isGimmickLock;
-
-        //Game Watch
-        public int gameLevelID;
-        public int gameLateLevelID;
-        public int crashAniID;
-        public int crashLives;
-        public int crashWumpas;
-        public int crashBoxes;
-
         private bool _dragging = false;
         private Point _start_point = new Point(0, 0);
         Form tracker = new Tracker();
@@ -59,7 +33,7 @@ namespace C3AP_Client
 
         // Entspricht exakt der m_end_address = 0x200000 (2 MB PS1-RAM) aus der DuckStation-Header-Datei
         const long PS1_RAM_SIZE = 0x200000;
-        
+
         private int selectedBTN = 0;
         private bool isCollapsed = true;
         private Timer menuAni = new Timer();
@@ -104,23 +78,27 @@ namespace C3AP_Client
             }
         }
 
-        private void checkTrigger(object sender, EventArgs e) 
+        private void checkTrigger(object sender, EventArgs e)
         {
 
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            IntPtr process = GetProcess();
+            ramBase = FindRamBySignature(process);
+            GetRegion(ramBase, process);
+
             duckPath.Text = "Duckstation Path: " + Properties.Settings.Default.duckPath;
             gamePath.Text = "Game Path: " + Properties.Settings.Default.gamePath;
 
             if (Properties.Settings.Default.duckPath != "") { duckFilePath.Text = Properties.Settings.Default.duckPath; }
-            else 
+            else
             {
-                if(Properties.Settings.Default.gamePath == "" && searchDucktationFile())
+                /*if (Properties.Settings.Default.gamePath == "" && searchDucktationFile())
                 {
                     searchGameFile();
-                }
+                }*/
             }
 
             if (Properties.Settings.Default.gamePath != "") { gameFilePath.Text = Properties.Settings.Default.gamePath; }
@@ -129,6 +107,8 @@ namespace C3AP_Client
             hostName.Text = Properties.Settings.Default.hostName;
             slotName.Text = Properties.Settings.Default.slotName;
             password.Text = Properties.Settings.Default.hostPass;
+
+            if (autologin.Checked) { }
 
             panel_Log.Location = new Point(0, 0);
             panel_Hints.Location = new Point(0, 0);
@@ -142,99 +122,23 @@ namespace C3AP_Client
 
             if (isProcess == false)
             {
-                if (Properties.Settings.Default.autoStart == true)
+                ClientMessageBox.Show("Please start Duckstation and the Game first!");
+                Application.Exit();
+                /*if (Properties.Settings.Default.autoStart == true)
                 {
                     if (Properties.Settings.Default.duckPath != "" && Properties.Settings.Default.gamePath != "")
                     {
                         startDucktation(Properties.Settings.Default.duckPath, Properties.Settings.Default.gamePath);
-                        timer1.Enabled = true;
-                        waitTimer.Start();
                     }
+                }*/
+            }
+            else 
+            {
+                if(CurrentLevel.levelID == 0x3c || CurrentLevel.levelID == 0x02) 
+                {
+                    
                 }
             }
-            else
-            {
-                timer1.Enabled = true;
-                waitTimer2.Start();
-            }
-        }
-
-        private void timer1_Tick(object sender, EventArgs e)
-        {
-            int levelNumber = getLevelID((int)LevelIDAddress);
-            int levelNumberLate = getLevelID((int)LateLevelIDAddress);
-            gameLevelID = getLevelID((int)LevelIDAddress);
-            gameLateLevelID = getLevelID((int)LateLevelIDAddress);
-            crashAniID = getAnimationID();
-            crashLives = getLives();
-
-            string levelName = LevelIDs.FirstOrDefault(x => x.Value == levelNumber).Key;
-            string levelNameLate = LevelIDs.FirstOrDefault(x => x.Value == levelNumberLate).Key;
-
-            levelID.Text = "LevelID: " + levelNumber + " [" + levelName + "] is in State: " + getGameState((int)GameStateAddress);
-            latelevelId.Text = "LevelID: " + levelNumberLate + " [" + levelNameLate + "] is in State: " + getGameState((int)GameStateAddress);
-            if (isInLevel())
-            {
-                aniID.Text = "AnimationsID: " + getAnimationID();
-                lives.Text = "Lives: " + getLives();
-                updateLiveCounter(getLives(), levelNumber);
-                wumpa.Text = "Wumpa Fruits: " + getWumpa();
-                updateWumpaCounter(getWumpa(), levelNumber);
-                crates.Text = "Crates: " + getCrates() + " / " + getLevelCrates(levelNumber);
-                updateBoxCounter(getCrates());
-                updateMaxBoxCounter(getLevelCrates(levelNumber));
-            }
-            else
-            {
-                aniID.Text = "AnimationsID: " + getAnimationID();
-                lives.Text = "Lives: 0";
-                updateLiveCounter(0, levelNumber);
-                wumpa.Text = "Wumpa Fruits: 0";
-                updateWumpaCounter(0, levelNumber);
-                crates.Text = "Crates: 0";
-                updateBoxCounter(0);
-                updateMaxBoxCounter(0);
-            }
-
-
-            if (infiniteLives == true) { }
-
-            if (isProcess)
-            {
-                dsstatus.Text = "Duckstation Status: Is Running";
-                duck_status.Image = C3AP_Client.Properties.Resources.duckstation_on;
-            }
-            else
-            {
-                dsstatus.Text = "Duckstation Status: Is not Running";
-                duck_status.Image = C3AP_Client.Properties.Resources.duckstation_off;
-
-            }
-
-            bool isCollectedR = isCrystalReserved(levelName);
-
-            if (isCollectedR)
-            {
-                crystalReserve.Text = "Crystal in current level " + levelName + " in reserved.";
-            }
-            else
-            {
-                crystalReserve.Text = "Crystal in current level " + levelName + "  is not reserved.";
-            }
-
-            bool isCollected = isCrystalSaved(levelName);
-
-            if (isCollected)
-            {
-                crystal.Text = "Crystal in current level " + levelName + " collected!";
-            }
-            else
-            {
-                crystal.Text = "Crystal in current level " + levelName + " missing.";
-            }
-            label6.Text = "" + targetProcess;
-            label5.Text = "" + ramBase;
-            timer1.Interval = 100;
         }
 
         private void btnSend_Click(object sender, EventArgs e)
@@ -243,122 +147,84 @@ namespace C3AP_Client
             {
                 string message = commandBox.Text;
 
-                APManager.Session.Socket.SendPacket(new SayPacket() { Text = message });
-
-                commandBox.Clear();
+                if(message != "") 
+                {
+                    //APManager.Session.Socket.SendPacket(new SayPacket() { Text = message });
+                    APManager.Session.Say(message);
+                    //MessageBox.Show(APManager.Session.Hints.);
+                    MessageBox.Show(APManager.Session.MessageLog.ToString());
+                    commandBox.Clear();
+                }
+                
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
+
+        private void con_btn_Click(object sender, EventArgs e)
         {
             if (hostName.Text != "")
             {
                 if (slotName.Text != "")
                 {
-                    string[] hostAddresse = hostName.Text.Split(':');
-                    var session = ArchipelagoSessionFactory.CreateSession(hostAddresse[0], Int32.Parse(hostAddresse[1]));
-                    LoginResult result = session.TryConnectAndLogin(
-                    game: "Crash Bandicoot 3: Warped",
-                    name: slotName.Text,
-                    itemsHandlingFlags: ItemsHandlingFlags.AllItems,
-                    tags: new string[] { "AP" },
-                    password: password.Text
-                    );
+                    bool login = loginIntoAP(hostName.Text, slotName.Text, password.Text);
 
-                    if (result.Successful)
+                    if (login)
                     {
-                        APManager.Session = session;
-                        RoomSeed = session.RoomState.Seed.ToString();
                         ClientMessageBox.Show("Connected to the AP-Server!", "Connected");
-                    }
-                    else
-                    {
-                        ClientMessageBox.Show("Connection to the AP-Server faild!", "Failed Connecten");
-                    }
 
-                    if (result is LoginSuccessful successful)
-                    {
-                        if (successful.SlotData.TryGetValue("options", out var optionsObj) && optionsObj != null)
+                        if (allowHook())
                         {
-                            try
-                            {
-                                if (optionsObj is Newtonsoft.Json.Linq.JObject jObject)
-                                {
-                                    long goalValue = jObject["goal_option"]?.Value<long>() ?? 0;
-                                    int powerUp = jObject["powerup_lock"]?.Value<int>() ?? 0;
-                                    int deathLink = jObject["death_link"]?.Value<int>() ?? 0;
-                                    int infinityLive = jObject["infinite_lives"]?.Value<int>() ?? 0;
-                                    deathRange = jObject["death_range"].ToObject<int>();
-
-                                    isPowerUp = Convert.ToBoolean(powerUp);
-                                    isDeathLink = Convert.ToBoolean(deathLink);
-                                    infiniteLives = Convert.ToBoolean(infinityLive);
-
-                                    currentGoalSetting = goalValue;
-
-                                }
-                            }
-                            catch (Exception ex)
-                            {
-                            }
+                            setPauseHook();
+                            GlobalVariables.isHook = isHook();
+                            setJumpHook();
                         }
 
-                        if(successful.SlotData.TryGetValue("warp_room_destinations", out var warpObj) && warpObj != null) 
+                        for (int i = 0; i < APManager.Session.Items.AllItemsReceived.Count; i++)
                         {
-                            try
-                            {
-                                if (warpObj is Newtonsoft.Json.Linq.JObject jObject)
-                                {
-                                    MessageBox.Show(jObject.ToString());
-                                }
-                            }
-                            catch (Exception ex) { }
+                            var Item = APManager.Session.Items.AllItemsReceived[i];
+                            string senderName = APManager.Session.Players.GetPlayerName(Item.Player);
+                            SaveItemToJson(Item.ItemId, slotName.Text, Item.ItemName, senderName, Item.LocationName, Item.Flags);
                         }
+
+                        LoadItemsFromJson();
+                        alreadyReceivedItems();
+
+                        if (isDeathLink)
+                        {
+                            //deathLinkService = APManager.Session.CreateDeathLinkService();
+                            //deathLinkService.EnableDeathLink();
+                            //deathLinkService.OnDeathLinkReceived += HandleDeathLink;
+                        }
+                        APManager.Session.MessageLog.OnMessageReceived += MessageLog_OnMessageReceived;
+
+                        APManager.Session.Items.ItemReceived += (receivedItemsHelper) =>
+                        {
+                            var nextItem = APManager.Session.Items.AllItemsReceived.Last();
+                            long itemId = nextItem.ItemId;
+                            ItemFlags flags = nextItem.Flags;
+
+                            string itemName = APManager.Session.Items.GetItemName(itemId);
+
+                            int senderPlayerId = nextItem.Player;
+                            string locationName = nextItem.LocationName;
+
+                            string senderName = APManager.Session.Players.GetPlayerName(senderPlayerId);
+
+                            OnItemReceived(itemId);
+
+                            AppendColoredLog(slotName.Text, itemName, flags, senderName, locationName);
+
+                            receivePopUp(itemName, itemId);
+
+                            AppendReceivedItemBox(itemName);
+
+                            SaveItemToJson(itemId, slotName.Text, itemName, senderName, locationName, flags);
+
+                            receivedItemsHelper.DequeueItem();
+                        };
                     }
+                    else { ClientMessageBox.Show("Connection to the AP-Server faild! Please check if you play the currect game!", "Failed Connecten"); }
 
-                    //MessageBox.Show(isPowerUp.ToString());
-                    //MessageBox.Show("DeathLink is: " + isDeathLink.ToString() + " with a range of " + deathRange);
-                    //MessageBox.Show(infiniteLives.ToString());
-
-                    LoadItemsFromJson();
-                    alreadyReceivedItems();
-                    timer2.Enabled = true;
-
-                    if(isDeathLink)
-                    {
-                        deathLinkService = session.CreateDeathLinkService();
-                        deathLinkService.EnableDeathLink();
-                        deathLinkService.OnDeathLinkReceived += HandleDeathLink;
-                    }
-
-                    session.Items.ItemReceived += (receivedItemsHelper) =>
-                    {
-
-                        var nextItem = session.Items.AllItemsReceived.Last();
-                        long itemId = nextItem.ItemId;
-                        ItemFlags flags = nextItem.Flags;
-
-                        string itemName = session.Items.GetItemName(itemId);
-
-                        int senderPlayerId = nextItem.Player;
-                        string locationName = nextItem.LocationName;
-
-                        string senderName = session.Players.GetPlayerName(senderPlayerId);
-                        //string senderName1 = session.Players.;
-
-                        OnItemReceived(itemId);
-
-                        AppendColoredLog(slotName.Text, itemName, flags, senderName, locationName);
-
-                        AppendReceivedItemBox(itemName);
-
-                        SaveItemToJson(itemId, slotName.Text, itemName, senderName, locationName, flags);
-
-
-                        //richTextBox1.AppendText($"Item empfangen: {itemName} (ID: {itemId.ToString()})!");
-
-                        receivedItemsHelper.DequeueItem();
-                    };
                 }
 
             }
@@ -368,6 +234,13 @@ namespace C3AP_Client
             Console.WriteLine("Erfolgreich mit dem AP-Server verbunden!");
 
         }
+
+        private void MessageLog_OnMessageReceived(Archipelago.MultiClient.Net.MessageLog.Messages.LogMessage message)
+        {
+            //MessageBox.Show(message.ToString());
+            //logBox.AppendText(message.ToString() + Environment.NewLine);
+        }
+
         private void AppendReceivedItemBox(string text)
         {
             if (receivedItemBox.InvokeRequired)
@@ -378,7 +251,6 @@ namespace C3AP_Client
 
             receivedItemBox.AppendText(text + Environment.NewLine);
         }
-
         public class ReceivedItemData
         {
             public long ItemId { get; set; }
@@ -389,47 +261,17 @@ namespace C3AP_Client
             public ItemFlags ItemFlags { get; set; }
         }
 
-        public class CrashData
-        {
-            public long levelID { get; set; }
-            public int crashAniID { get; set; }
-            public int crashLives { get; set; }
-            public int crashWumpas { get; set; }
-            public int crashBoxes { get; set; }
-        }
-
-        private void SaveCheckToJson(long itemId)
-        {
-            var itemEntry = new ReceivedItemData
-            {
-                ItemId = itemId,
-            };
-            string jsonString = JsonSerializer.Serialize(itemEntry);
-
-            File.AppendAllLines(RoomSeed + "_items.c3apsave", new[] { jsonString });
-        }
-
-        public static int getAnimationID()
-        {
-            int currentLevelID = getLevelID((int)LevelIDAddress);
-            IntPtr bytesRead;
-            if (LevelDataAddress.ContainsKey(currentLevelID))
-            {
-                if (LevelDataAddress.TryGetValue(currentLevelID, out uint address))
-                {
-                    uint aniAddress = address + AnimationIDOffset;
-                    IntPtr targetAddress = IntPtr.Add(ramBase, (int)aniAddress);
-
-                    bool success = ReadProcessMemory(targetProcess, targetAddress, byte1Buffer, byte1Buffer.Length, out bytesRead);
-                    if (success) { return byte1Buffer[0]; }
-                    return currentLevelID;
-                }
-            }
-            return currentLevelID;
-        }
+        private readonly SemaphoreSlim _saveLock = new(1, 1);
 
         private void SaveItemToJson(long itemId, string playerName, string itemName, string senderName, string locationName, ItemFlags flags)
         {
+            if (string.IsNullOrWhiteSpace(GlobalVariables.RoomSeed))
+                return;
+
+            string logFilePath = Path.Combine(
+                AppContext.BaseDirectory,
+                GlobalVariables.RoomSeed + "_apreceiveditems.c3apsave");
+
             var itemEntry = new ReceivedItemData
             {
                 ItemId = itemId,
@@ -439,33 +281,120 @@ namespace C3AP_Client
                 SenderName = senderName,
                 LocationName = locationName
             };
-            string jsonString = JsonSerializer.Serialize(itemEntry);
 
-            File.AppendAllLines(RoomSeed + "_apreceiveditems.c3apsave", new[] { jsonString });
+            _saveLock.Wait();
+            try
+            {
+                var existingItems = new List<ReceivedItemData>();
+
+                if (File.Exists(logFilePath))
+                {
+                    var lines = ReadAllLinesShared(logFilePath);
+                    foreach (var line in lines)
+                    {
+                        if (string.IsNullOrWhiteSpace(line))
+                            continue;
+
+                        try
+                        {
+                            var parsed = JsonSerializer.Deserialize<ReceivedItemData>(line);
+                            if (parsed != null)
+                                existingItems.Add(parsed);
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine("Fehler beim Parsen eines Log-Eintrags: " + ex.Message);
+                        }
+                    }
+                }
+
+                // Falls ein Item wirklich nur einmal pro ItemId gespeichert werden soll:
+                bool alreadyExists = existingItems.Any(x => x.ItemId == itemId);
+                if (alreadyExists)
+                    return;
+
+                string jsonString = JsonSerializer.Serialize(itemEntry) + Environment.NewLine;
+                AppendAllTextShared(logFilePath, jsonString);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Fehler beim Speichern eines Log-Eintrags: " + ex.Message);
+            }
+            finally
+            {
+                _saveLock.Release();
+            }
+        }
+
+        private static string[] ReadAllLinesShared(string path)
+        {
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var sr = new StreamReader(fs);
+            var list = new List<string>();
+            while (!sr.EndOfStream)
+            {
+                list.Add(sr.ReadLine() ?? string.Empty);
+            }
+            return list.ToArray();
+        }
+
+        private static void AppendAllTextShared(string path, string content)
+        {
+            using var fs = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.Read);
+            using var sw = new StreamWriter(fs);
+            sw.Write(content);
         }
 
         private void LoadItemsFromJson()
         {
-            string logFilePath = RoomSeed + "_apreceiveditems.c3apsave";
+            if (string.IsNullOrWhiteSpace(GlobalVariables.RoomSeed))
+                return;
 
-            if (!File.Exists(logFilePath)) return;
+            string logFilePath = Path.Combine(
+                AppContext.BaseDirectory,
+                GlobalVariables.RoomSeed + "_apreceiveditems.c3apsave");
 
-            foreach (var line in File.ReadLines(logFilePath))
+            if (!File.Exists(logFilePath))
+                return;
+
+            _saveLock.Wait();
+            try
             {
-                try
+                foreach (var line in ReadAllLinesShared(logFilePath))
                 {
-                    var item = JsonSerializer.Deserialize<ReceivedItemData>(line);
+                    if (string.IsNullOrWhiteSpace(line))
+                        continue;
 
-                    if (item != null)
+                    try
                     {
-                        receivedItemBox.AppendText(item.ItemName + Environment.NewLine);
+                        var item = JsonSerializer.Deserialize<ReceivedItemData>(line);
+                        if (item == null)
+                            continue;
+
+                        if (receivedItemBox.InvokeRequired)
+                        {
+                            receivedItemBox.Invoke(() =>
+                                receivedItemBox.AppendText(item.ItemName + Environment.NewLine));
+                        }
+                        else
+                        {
+                            receivedItemBox.AppendText(item.ItemName + Environment.NewLine);
+                        }
+
+                        if (isHook())
+                        {
+                            OnItemReceived(item.ItemId);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("Fehler beim Laden eines Log-Eintrags: " + ex.Message);
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Fehler beim Laden eines Log-Eintrags: " + ex.Message);
-                    Console.WriteLine("Fehler beim Laden eines Log-Eintrags: " + ex.Message);
-                }
+            }
+            finally
+            {
+                _saveLock.Release();
             }
         }
 
@@ -473,22 +402,6 @@ namespace C3AP_Client
         {
 
             this.ActiveControl = crystal;
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            //logBox.AppendText("Hello");
-
-            MessageBox.Show(isCrystalSave(142023).ToString());
-
-            //sendToPopup(142067, "Test", "Test");
-            //setNonPlayedItems();
-            //setGameItems(142001, (int)CrystalSavedAddress, (int)CyrstalReceivedAddress);
-
-            //MessageBox.Show(isInLevel().ToString());
-
-            //setCrystalInGame(142000, (int)GemSavedAddress, (int)GemReceivedAddress);
-
         }
 
         private void sendToPopup(long APItemId, string itemName, string itemLocation)
@@ -508,123 +421,19 @@ namespace C3AP_Client
 
         private void timer2_Tick(object sender, EventArgs e)
         {
-            var levelEntry = LevelIDs.FirstOrDefault(x => x.Value == getLevelID((int)LateLevelIDAddress));
 
-            if (levelEntry.Equals(default(KeyValuePair<string, int>))) return;
+            //updateChanges();
 
-            string levelName = levelEntry.Key;
+            //checkDeath(isInLevel(), C3AP_Client.LevelData.isInBonus(), crashAniID, slotName.Text);
 
-            sendExitCheck(levelName);
-            sendCrystalCheck(levelName);
-            sendClearGemBoxCheck(levelName);
-            sendClearGemCheck(levelName);
-            sendColoredGemCheck(levelName);
-            sendRelicSapphireCheck(levelName);
-            sendRelicGoldCheck(levelName);
-            sendRelicPlatinumCheck(levelName);
-            checkDeath(isInLevel(), isInBonus(), crashAniID, slotName.Text);
-            checkBodySlam();
-            checkDoubleJump();
-            checkTornadoSpin();
-            checkFruitBazooka();
-            checkSpeedShoes();
 
             if (APManager.IsConnected)
             {
-                CheckGameMemoryForGoal(currentGoalSetting);
+                
             }
 
         }
 
-        private void OnItemReceived(long receivedItemId)
-        {
-            bool isCrystalItem = receivedItemId >= 142000 && receivedItemId <= 142024;
-
-            bool isClearGemItem = receivedItemId >= 142025 && receivedItemId <= 142063;
-
-            bool isColoredGemItem = receivedItemId >= 142064 && receivedItemId <= 142068;
-
-            bool isRelicSapphireItem = receivedItemId >= 142069 && receivedItemId <= 142098;
-
-            bool isRelicGoldItem = receivedItemId >= 142099 && receivedItemId <= 142128;
-
-            bool isRelicPlatinumItem = receivedItemId >= 142129 && receivedItemId <= 142158;
-
-            if (isCrystalItem)
-            {
-                var match = SharedAdresses.CrystalItems.FirstOrDefault(item => item.LevelAPItemId == receivedItemId);
-                if (match != null)
-                {
-                    sendToPopup(receivedItemId, "Crystal", match.LevelName);
-                    receiveCrystalReserved(match.LevelName);
-                }
-                //setGameItems(receivedItemId, (int)CrystalSavedAddress, (int)CyrstalReceivedAddress);
-            }
-            else if (isClearGemItem)
-            {
-                var match = SharedAdresses.ClearGemBoxItems.FirstOrDefault(item => item.LevelAPItemId == receivedItemId);
-                if (match != null)
-                {
-                    sendToPopup(receivedItemId, "Clear Gem", match.LevelName);
-                }
-                //setGameItems(receivedItemId, (int)GemSavedAddress, (int)GemReceivedAddress);
-            }
-            else if (isColoredGemItem)
-            {
-                var match = SharedAdresses.ColoredGemItems.FirstOrDefault(item => item.LevelAPItemId == receivedItemId);
-                if (match != null)
-                {
-                    sendToPopup(receivedItemId, "Colored Gem", match.LevelName);
-                }
-                //setGameItems(receivedItemId, (int)ColoredGemSavedAddress, (int)ColoredGemReceivedAddress);
-            }
-            else if (isRelicSapphireItem)
-            {
-                var match = SharedAdresses.RelicSItems.FirstOrDefault(item => item.LevelAPItemId == receivedItemId);
-                if (match != null)
-                {
-                    sendToPopup(receivedItemId, "Sapphire Relic", match.LevelName);
-                }
-                //setGameItems(receivedItemId, (int)RelicsSapphireSavedAddress, (int)RelicsSapphireReceivedAddress);
-            }
-            else if (isRelicGoldItem)
-            {
-                var match = SharedAdresses.RelicGItems.FirstOrDefault(item => item.LevelAPItemId == receivedItemId);
-                if (match != null)
-                {
-                    sendToPopup(receivedItemId, "Gold Relic", match.LevelName);
-                }
-                //setGameItems(receivedItemId, (int)RelicsGoldSavedAddress, (int)RelicsGoldReceivedAddress);
-            }
-            else if (isRelicPlatinumItem)
-            {
-                var match = SharedAdresses.RelicPItems.FirstOrDefault(item => item.LevelAPItemId == receivedItemId);
-                if (match != null)
-                {
-                    sendToPopup(receivedItemId, "Platinium Relic", match.LevelName);
-                }
-                //setPlatinumRelic(receivedItemId, (int)RelicsSapphireSavedAddress, (int)RelicsSapphireReceivedAddress, (int)RelicsGoldSavedAddress, (int)RelicsGoldReceivedAddress);
-            }
-        }
-
-        public static class APManager
-        {
-
-            public static ArchipelagoSession Session { get; set; }
-
-
-            public static bool IsConnected => Session != null && Session.Socket.Connected;
-        }
-
-        /*private void NumbersOnly(object sender, KeyPressEventArgs e)
-        {
-            char numbersOnly = e.KeyChar;
-
-            if (!Char.IsDigit(numbersOnly) && numbersOnly != 8)
-            {
-                e.Handled = true;
-            }
-        }*/
         private void alreadyReceivedItems()
         {
             if (APManager.IsConnected)
@@ -685,7 +494,6 @@ namespace C3AP_Client
         private void btnHints_Click(object sender, EventArgs e)
         {
             switchBTN(1);
-            //MessageBox.Show(getAnimationID().ToString());
         }
         private void btnHintsHover_Click(object sender, EventArgs e)
         {
@@ -738,7 +546,6 @@ namespace C3AP_Client
 
         private void AppendColoredLog(string playerName, string itemName, ItemFlags itemFlags, string senderName, string locationName)
         {
-            // 1. Thread-Sicherheit prüfen (Invoke)
             if (logBox.InvokeRequired)
             {
                 logBox.Invoke(new Action<string, string, ItemFlags, string, string>(AppendColoredLog), new object[] { playerName, itemName, itemFlags, senderName, locationName });
@@ -906,7 +713,7 @@ namespace C3AP_Client
             {
                 if (Properties.Settings.Default.duckPath == "")
                 {
-                    searchDucktationFile();
+                    //searchDucktationFile();
                 }
             }
 
@@ -933,9 +740,25 @@ namespace C3AP_Client
         {
             int count = 0;
 
-            foreach (var item in SharedAdresses.CrystalItems)
+            if (!APManager.IsConnected || APManager.Session?.Items?.AllItemsReceived == null)
+                return 0;
+
+            var receivedItemIds = APManager.Session.Items.AllItemsReceived
+                .Select(item => item.ItemId)
+                .ToHashSet();
+
+            for (int levelNum = 1; levelNum <= 25; levelNum++)
             {
-                if (isCrystalSave(item.LevelAPItemId))
+                LevelInfo? level = LevelInfoData.FirstOrDefault(l => l.LevelNumber == levelNum);
+                if (level?.Crystal == null)
+                    continue;
+
+                // Falls isLevelCyrstalSaved die LevelID erwartet, hier level.LevelID übergeben
+                bool savedInGame = isLevelCyrstalSaved(level.LevelNumber);
+                bool receivedFromAp = level.Crystal.LevelAPItemId != 0 &&
+                                      receivedItemIds.Contains(level.Crystal.LevelAPItemId);
+
+                if (savedInGame || receivedFromAp)
                 {
                     count++;
                 }
@@ -948,31 +771,40 @@ namespace C3AP_Client
         {
             int count = 0;
 
-            foreach (var item in SharedAdresses.ClearGemBoxItems)
+            bool hasApSession = APManager.IsConnected && APManager.Session?.Items?.AllItemsReceived != null;
+            if (!hasApSession)
             {
-
-                if (isClearGemBoxSave(item.LevelAPItemId))
-                {
-                    count++;
-                }
+                //MessageBox.Show($"[Gems] AP nicht bereit (IsConnected={APManager.IsConnected}, SessionNull={APManager.Session == null}, ItemsNull={APManager.Session?.Items == null})");
             }
 
-            foreach (var item in SharedAdresses.ClearGemItems)
+            HashSet<long> receivedItemIds = hasApSession
+                ? APManager.Session!.Items.AllItemsReceived.Select(item => item.ItemId).ToHashSet()
+                : new HashSet<long>();
+
+            for (int levelNum = 1; levelNum <= 30; levelNum++)
             {
+                LevelInfo? level = LevelInfoData.FirstOrDefault(l => l.LevelNumber == levelNum);
+                if (level == null)
+                    continue;
 
-                if (isClearGemSave(item.LevelAPItemId))
-                {
-                    count++;
-                }
-            }
+                bool savedBoxGemInGame = isLevelClearGemBoxSaved(level.LevelNumber);
+                bool receivedBoxGemFromAp = level.ClearGemBox != null &&
+                                            level.ClearGemBox.LevelAPItemId != 0 &&
+                                            receivedItemIds.Contains(level.ClearGemBox.LevelAPItemId);
 
-            foreach (var item in SharedAdresses.ColoredGemItems)
-            {
+                bool savedGemInGame = isLevelClearGemSaved(level.LevelNumber);
+                bool receivedGemFromAp = level.ClearGem != null &&
+                                         level.ClearGem.LevelAPItemId != 0 &&
+                                         receivedItemIds.Contains(level.ClearGem.LevelAPItemId);
 
-                if (isColoredGemSave(item.LevelAPItemId))
-                {
-                    count++;
-                }
+                bool savedColorGemInGame = isLevelColoredGemSaved(level.LevelNumber);
+                bool receivedColorGemFromAp = level.ColorGem != null &&
+                                              level.ColorGem.LevelAPItemId != 0 &&
+                                              receivedItemIds.Contains(level.ColorGem.LevelAPItemId);
+
+                if (savedBoxGemInGame || receivedBoxGemFromAp) count++;
+                if (savedGemInGame || receivedGemFromAp) count++;
+                if (savedColorGemInGame || receivedColorGemFromAp) count++;
             }
 
             return count;
@@ -982,23 +814,42 @@ namespace C3AP_Client
         {
             int count = 0;
 
-            // Wir holen uns alle Level-Namen aus der Saphir-Liste (oder einer anderen)
-            for (int i = 0; i < SharedAdresses.RelicSItems.Count; i++)
+            if (!APManager.IsConnected || APManager.Session?.Items?.AllItemsReceived == null)
+                return 0;
+
+            var receivedItemIds = APManager.Session.Items.AllItemsReceived
+                .Select(item => item.ItemId)
+                .ToHashSet();
+
+            for (int levelNum = 1; levelNum <= 30; levelNum++)
             {
-                string levelName = SharedAdresses.RelicSItems[i].LevelName;
+                LevelInfo? level = LevelInfoData.FirstOrDefault(l => l.LevelNumber == levelNum);
+                if (level?.SRelic == null)
+                    continue;
 
-                // Die jeweiligen APItemIDs für dieses Level in den 3 Listen holen
-                long sId = SharedAdresses.RelicSItems[i].LevelAPItemId;
-                long gId = SharedAdresses.RelicGItems[i].LevelAPItemId;
-                long pId = SharedAdresses.RelicPItems[i].LevelAPItemId;
+                // Falls isLevelCyrstalSaved die LevelID erwartet, hier level.LevelID übergeben
+                bool savedInGame = isLevelSRelicSaved(level.LevelNumber);
+                bool receivedFromAp = false;
+                /*if (GlobalVariables.timetrial == 0) 
+                {
+                    receivedFromAp = level.SRelic.LevelAPItemId != 0 &&
+                                                  receivedItemIds.Contains(level.SRelic.LevelAPItemId);
+                }
+                else if (GlobalVariables.timetrial == 1) 
+                {
+                    receivedFromAp = level.GRelic.LevelAPItemId != 0 &&
+                                                  receivedItemIds.Contains(level.GRelic.LevelAPItemId);
+                }
+                else if (GlobalVariables.timetrial == 2) 
+                {
+                    receivedFromAp = level.PRelic.LevelAPItemId != 0 &&
+                                                  receivedItemIds.Contains(level.PRelic.LevelAPItemId);
+                }*/
 
-                // Prüfen, ob für dieses Level IRGENDEINE Relic-Medaille im Speicher gespeichert/gesichert ist
-                bool hasSapphire = isRelicSapphireSave(sId); // Deine Methode zum Prüfen von Saphir
-                bool hasGold = isRelicGoldSave(gId);       // Deine Methode zum Prüfen von Gold
-                bool hasPlatinum = isRelicGoldSave(gId) && isRelicSapphireSave(sId);   // Deine Methode zum Prüfen von Platin
+                receivedFromAp = level.SRelic.LevelAPItemId != 0 &&
+                                                  receivedItemIds.Contains(level.SRelic.LevelAPItemId);
 
-                // Wenn mindestens eine Medaille da ist, zählt dieses Level als geschafft (1 Relic)
-                if (hasSapphire || hasGold || hasPlatinum)
+                if (savedInGame || receivedFromAp)
                 {
                     count++;
                 }
@@ -1009,7 +860,7 @@ namespace C3AP_Client
 
         private bool is105PercentCompleted()
         {
-            byte[] saveBytes = getColoredGemReserve((int)ColoredGemSavedAddress);
+            /*byte[] saveBytes = getColoredGemReserve((int)ColoredGemSavedAddress);
 
 
             if (saveBytes != null && saveBytes.Length > 0)
@@ -1018,7 +869,7 @@ namespace C3AP_Client
                 int bitPosition = 7;
 
                 return (saveBytes[byteIndex] & (1 << bitPosition)) != 0;
-            }
+            }*/
 
             return false;
         }
@@ -1030,8 +881,8 @@ namespace C3AP_Client
             if (!APManager.IsConnected || goalAlreadySent) return;
 
             // Lese deine aktuellen Speicherwerte aus dem Spiel aus
-            int currentLevelID = getLevelID((int)LateLevelIDAddress); // Beispiel-Funktion für deine Level-Adresse
-            int currentGameState = getGameState((int)GameStateAddress);// Beispiel-Funktion für den GameState
+            int currentLevelID = CurrentLevel.latelevelID; // Beispiel-Funktion für deine Level-Adresse
+            int currentGameState = CurrentLevel.gameState;// Beispiel-Funktion für den GameState
 
             // Optional: Hier kannst du auch deine Prozent-Zahl aus dem Speicher lesen (z.B. für 100% / 105%)
             // float gamePercentage = GetGamePercentage(); 
@@ -1041,7 +892,7 @@ namespace C3AP_Client
             // 1. Normales Goal: LevelID 7 und GameState 3 (z.B. Cortex besiegt)
             if (currentGoalSetting == 0)
             {
-                if (currentLevelID == 7 && currentGameState == 3)
+                if (currentLevelID == 7 && currentGameState == 3 && GetCollectedCrystalsCount() == 25 || currentLevelID == 0x29 && GetCollectedCrystalsCount() == 25)
                 {
                     reachedGoal = true;
                 }
@@ -1049,7 +900,7 @@ namespace C3AP_Client
 
             else if (currentGoalSetting == 1)
             {
-                if (is100PercentCompleted() && currentLevelID == 7 && currentGameState == 3)
+                if (is100PercentCompleted() && currentLevelID == 7 && currentGameState == 3 || currentLevelID == 0x2a)
                 {
                     reachedGoal = true;
                 }
@@ -1084,28 +935,27 @@ namespace C3AP_Client
 
                 if (File.Exists(Properties.Settings.Default.gamePath))
                 {
-                    if (checkGameFileRegion(Properties.Settings.Default.gamePath, out string game))
+                    /*if (checkGameFileRegion(Properties.Settings.Default.gamePath, out string game))
                     {
                         if (game.Contains("US"))
                         {
-                            GameConfig.LoadUSAddresses();
+                            //GameConfig.LoadUSAddresses();
                             regionFlag.Image = C3AP_Client.Properties.Resources.USCA;
                             //timer1.Enabled = true;
                             //waitTimer.Start();
                         }
                         else
                         {
-                            GameConfig.LoadEUAddresses();
+                            //GameConfig.LoadEUAddresses();
                             regionFlag.Image = C3AP_Client.Properties.Resources.EU;
                             //timer1.Enabled = true;
                             //waitTimer.Start();
                         }
-                    }
+                    }*/
                 }
                 else
                 {
-                    if (GetRegion(ramBase, targetProcess) == "US") { regionFlag.Image = C3AP_Client.Properties.Resources.USCA; }
-                    else { regionFlag.Image = C3AP_Client.Properties.Resources.EU; }
+                    
                 }
 
                 timer4.Stop();
@@ -1115,20 +965,14 @@ namespace C3AP_Client
 
         }
 
-        private void waitTimer_Tick(object sender, EventArgs e)
-        {
-            ramBase = FindRamBySignature(targetProcess);
-            waitTimer.Stop();
-        }
-
         private void openDuckFileDialog(object sender, EventArgs e)
         {
-            if (searchDucktationFile() == true) { duckFilePath.Text = Properties.Settings.Default.duckPath; }
+            //if (searchDucktationFile() == true) { duckFilePath.Text = Properties.Settings.Default.duckPath; }
         }
 
         private void openGameFileDialog(object sender, EventArgs e)
         {
-            if (searchGameFile() == true) { gameFilePath.Text = Properties.Settings.Default.gamePath; }
+            //if (searchGameFile() == true) { gameFilePath.Text = Properties.Settings.Default.gamePath; }
         }
 
         private void openTracker(object sender, EventArgs e)
@@ -1145,12 +989,6 @@ namespace C3AP_Client
                 isTracker = false;
             }
 
-        }
-
-        private void waitTimer2_Tick(object sender, EventArgs e)
-        {
-            ramBase = FindRamBySignature(targetProcess);
-            waitTimer2.Stop();
         }
 
         private void updateCountp2(object sender, EventArgs e)
@@ -1177,7 +1015,7 @@ namespace C3AP_Client
             boxCountp2.Location = new Point(boxP1Pos + boxP1, boxCountp2.Location.Y);
             sboxp2.Location = new Point(sboxP1Pos + sboxP1, sboxp2.Location.Y);
 
-            if (boxCountp2.Image == null) 
+            if (boxCountp2.Image == null)
             {
                 maxboxCount.Location = new Point(boxP1Pos + boxP1, maxboxCount.Location.Y);
             }
@@ -1199,7 +1037,7 @@ namespace C3AP_Client
             }
         }
 
-        private void updateMaxbox(object sender, EventArgs e) 
+        private void updateMaxbox(object sender, EventArgs e)
         {
             int boxP3 = boxCountp3.Width;
             int boxP3Pos = boxCountp3.Location.X;
@@ -1216,8 +1054,9 @@ namespace C3AP_Client
             int liveP1Pos = liveCountp1.Location.X;
             liveCountp2.Location = new Point(liveP1Pos + liveP1, liveCountp2.Location.Y);
 
-            if (LevelIDs.ContainsValue(levelId) || BossLevelIDs.ContainsValue(levelId))
-            { 
+            LevelInfo level = LevelInfoData.FirstOrDefault(l => l.LevelID == CurrentLevel.levelID);
+            if (level.IsLevel == true)
+            {
                 if (lives < 10)
                 {
                     liveCountp1.Image = (System.Drawing.Image)Properties.Resources.ResourceManager.GetObject("live" + lives);
@@ -1233,6 +1072,7 @@ namespace C3AP_Client
                 }
             }
             else { liveCountp1.Image = Properties.Resources.livenone; liveCountp2.Image = Properties.Resources.livenone; }
+            
         }
 
         private void updateWumpaCounter(int wumpa, int levelId)
@@ -1241,7 +1081,8 @@ namespace C3AP_Client
             int wumpaP1Pos = wumpaCountp1.Location.X;
             wumpaCountp2.Location = new Point(wumpaP1Pos + wumpaP1, wumpaCountp2.Location.Y);
 
-            if (LevelIDs.ContainsValue(levelId) || BossLevelIDs.ContainsValue(levelId))
+            LevelInfo level = LevelInfoData.FirstOrDefault(l => l.LevelID == CurrentLevel.levelID);
+            if (level.IsLevel == true)
             {
                 if (wumpa < 10)
                 {
@@ -1258,6 +1099,7 @@ namespace C3AP_Client
                 }
             }
             else { wumpaCountp1.Image = Properties.Resources.wumpanone; wumpaCountp2.Image = Properties.Resources.wumpanone; }
+            
         }
 
         private void updateBoxCounter(int box)
@@ -1319,9 +1161,234 @@ namespace C3AP_Client
             }
         }
 
+        private void receivePopUp(string itemName, long itemId)
+        {
+            if (itemName.Contains("Crystal"))
+            {
+                LevelInfo level = LevelInfoData.FirstOrDefault(l => l.Crystal != null && l.Crystal.LevelAPItemId == itemId);
+
+                if (level != null)
+                {
+                    sendToPopup(itemId, "Crystal", level.LevelName);
+                }
+            }
+            else if (itemName.Contains("Clear Gem (Box)"))
+            {
+                LevelInfo level = LevelInfoData.FirstOrDefault(l => l.ClearGemBox != null && l.ClearGemBox.LevelAPItemId == itemId);
+
+                if (level != null)
+                {
+                    sendToPopup(itemId, "Clear Gem (Box)", level.LevelName);
+                }
+            }
+            else if (itemName.Contains("Clear Gem"))
+            {
+                LevelInfo level = LevelInfoData.FirstOrDefault(l => l.ClearGem != null && l.ClearGem.LevelAPItemId == itemId);
+
+                if (level != null)
+                {
+                    sendToPopup(itemId, "Clear Gem", level.LevelName);
+                }
+            }
+            else if (itemName.Contains("Blue Gem"))
+            {
+               LevelInfo level = LevelInfoData.FirstOrDefault(l => l.ColorGem != null && l.ColorGem.LevelAPItemId == itemId);
+
+                if (level != null)
+                {
+                    sendToPopup(itemId, "Blue Gem", level.LevelName);
+                }
+            }
+            else if (itemName.Contains("Red Gem"))
+            {
+                LevelInfo level = LevelInfoData.FirstOrDefault(l => l.ColorGem != null && l.ColorGem.LevelAPItemId == itemId);
+
+                if (level != null)
+                {
+                    sendToPopup(itemId, "Red Gem", level.LevelName);
+                }
+            }
+            else if (itemName.Contains("Purple Gem"))
+            {
+                LevelInfo level = LevelInfoData.FirstOrDefault(l => l.ColorGem != null && l.ColorGem.LevelAPItemId == itemId);
+
+                if (level != null)
+                {
+                    sendToPopup(itemId, "Purple Gem", level.LevelName);
+                }
+            }
+            else if (itemName.Contains("Green Gem"))
+            {
+                LevelInfo level = LevelInfoData.FirstOrDefault(l => l.ColorGem != null && l.ColorGem.LevelAPItemId == itemId);
+
+                if (level != null)
+                {
+                    sendToPopup(itemId, "Green Gem", level.LevelName);
+                }
+            }
+            else if (itemName.Contains("Yellow Gem"))
+            {
+                LevelInfo level = LevelInfoData.FirstOrDefault(l => l.ColorGem != null && l.ColorGem.LevelAPItemId == itemId);
+
+                if (level != null)
+                {
+                    sendToPopup(itemId, "Yellow Gem", level.LevelName);
+                }
+            }
+            else if (itemName.Contains("Relic"))
+            {
+                LevelInfo level = LevelInfoData.FirstOrDefault(l => l.SRelic != null && l.SRelic.LevelAPItemId == itemId);
+
+                if (level != null)
+                {
+                    sendToPopup(itemId, "Relic", level.LevelName);
+                }
+            }
+
+            else if (itemName.Contains("Body Slam"))
+            {
+                sendToPopup(142168, "Body Slam", "PowerUp");
+            }
+            else if (itemName.Contains("Double Jump"))
+            {
+                sendToPopup(142169, "Double Jump", "PowerUp");
+            }
+            else if (itemName.Contains("Tornado Spin"))
+            {
+                sendToPopup(142170, "Tornado Spin", "PowerUp");
+            }
+            else if (itemName.Contains("Bazooka"))
+            {
+                sendToPopup(142171, "Fruit Bazooka", "PowerUp");
+            }
+            else if (itemName.Contains("Crash Dash"))
+            {
+                sendToPopup(142172, "Crash Dash", "PowerUp");
+            }
+
+            //Gimmicks
+            else if (itemName.Contains("Tiger"))
+            {
+                sendToPopup(142173, "Tiger", "Gimmick");
+            }
+            else if (itemName.Contains("Baby-T"))
+            {
+                sendToPopup(142174, "Baby-T", "Gimmick");
+            }
+            else if (itemName.Contains("Jet Sub"))
+            {
+                sendToPopup(142175, "Jet Sub", "Gimmick");
+            }
+            else if (itemName.Contains("Jet Ski"))
+            {
+                sendToPopup(142176, "Jet Ski", "Gimmick");
+            }
+            else if (itemName.Contains("Motorbike"))
+            {
+                sendToPopup(142177, "Motorbike", "Gimmick");
+            }
+            else if (itemName.Contains("Airplane"))
+            {
+                sendToPopup(142178, "Airplane", "Gimmick");
+            }
+            else if (itemName.Contains("Firefly"))
+            {
+                sendToPopup(142180, "Firefly", "Gimmick");
+            }
+        }
+
         private void HandleDeathLink(DeathLink deathLink)
         {
-            CrashDeathLink.onKillCrash(gameLateLevelID);
+            //CrashDeathLink.onKillCrash(gameLateLevelID);
+        }
+
+        private void gameCheck_Tick(object sender, EventArgs e)
+        {
+            if (ramAddress == IntPtr.Zero || ramBase == IntPtr.Zero)
+            {
+                IntPtr process = GetProcess();
+                if (process == IntPtr.Zero)
+                    return;
+
+                ramBase = FindRamBySignature(process);
+                if (ramBase == IntPtr.Zero)
+                    return;
+
+                GetRegion(ramBase, process);
+            }
+            if(GlobalVariables.processRun == true) { duck_status.Image = Properties.Resources.duckstation_on; }
+            else { duck_status.Image = Properties.Resources.duckstation_off; }
+            if (GlobalVariables.region == 1) { regionFlag.Image = C3AP_Client.Properties.Resources.USCA; }
+            else { regionFlag.Image = C3AP_Client.Properties.Resources.EU; }
+
+            if (ramAddress != null) 
+            {
+                int levelId = getLevelID();
+                int lateLevelId = getLateLevelID();
+                int gameState = getGameState();
+
+                CurrentLevel.levelID = levelId;
+                CurrentLevel.latelevelID = lateLevelId;
+                CurrentLevel.gameState = gameState;
+
+                LevelInfo level = LevelInfoData.FirstOrDefault(l => l.LevelID == CurrentLevel.levelID);
+
+                updateChanges();
+
+                levelName.Text = level.LevelName;
+                levelID.Text = "LevelID: " + levelId + " is in State: " + gameState;
+                latelevelId.Text = "LevelID: " + lateLevelId + " is in State: " + gameState;
+                aniID.Text = "EventID: " + getEventID();
+                lives.Text = "Lives: " + getLives();
+                updateLiveCounter(getLives(), levelId);
+                wumpa.Text = "Wumpa Fruits: " + getWumpa();
+                updateWumpaCounter(getWumpa(), levelId);
+                crates.Text = "Crates: " + getCrates() + " / " + getLevelCrates(levelId);
+                updateBoxCounter(getCrates());
+                updateMaxBoxCounter(getLevelCrates(levelId));
+                crystal.Text = "Crystal is reserved [ " + GameCheck.isCyrstalReserved().ToString() + " ]";
+                crystalReserve.Text = "Crystal is saved [ " + GameCheck.isCyrstalSaved().ToString() +" ]";
+                label7.Text = "Crystal Count: " + GetCollectedCrystalsCount().ToString();
+                label8.Text = "Gem Count: " + GetCollectedGemsCount().ToString();
+                //label6.Text = GlobalVariables.exitLocations.ToString();
+                //label5.Text = "SRelic is: " + isSRelicReserved(CurrentLevel.levelID).ToString();
+                srelicCount.Text = "Relic Count: " + GetCollectedRelicsCount().ToString();
+                if (isHook()) { hookLabel.Text = "Hook is: [ Actived ]"; }
+                else { hookLabel.Text = "Hook is: [ Deactived ]"; }
+
+                if (APManager.IsConnected) { apConnection.Image = Properties.Resources.ap_on; CheckGameMemoryForGoal(GlobalVariables.goal); }
+                else { apConnection.Image = Properties.Resources.ap_off; }
+            }
+        }
+        public static void startDucktation(string duckExe, string romFile)
+        {
+            try
+            {
+                if (!File.Exists(duckExe))
+                {
+                    ClientMessageBox.Show("DuckStation was not found at the specified path.", "Error");
+                    return;
+                }
+
+                if (!File.Exists(romFile))
+                {
+                    ClientMessageBox.Show("The Game file wasn't found!", "Error");
+                    return;
+                }
+
+                ProcessStartInfo startInfo = new ProcessStartInfo
+                {
+                    FileName = duckExe,
+                    Arguments = $"\"{romFile}\" -resume",
+                    UseShellExecute = true
+                };
+
+                Process.Start(startInfo);
+            }
+            catch (Exception ex)
+            {
+                ClientMessageBox.Show($"Error at starting from DuckStation: {ex.Message}", "Error");
+            }
         }
     }
 }

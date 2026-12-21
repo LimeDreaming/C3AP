@@ -166,8 +166,8 @@
   <data name="purplegem" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\purplegem.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="level13" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\level13.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="wumpa6" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\wumpa6.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="wumpa5" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\wumpa5.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -178,8 +178,8 @@
   <data name="relicplatinum" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\relicplatinum.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="wumpa8" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\wumpa8.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="crystal_apchecked" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\crystal_apchecked.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="tinytiger_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\tinytiger_off.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -202,8 +202,8 @@
   <data name="sbox3" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\sbox3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="wumpa6" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\wumpa6.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="level22" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\level22.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="powerbossborder" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\powerbossborder.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -220,8 +220,8 @@
   <data name="exit_btn" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\exit_btn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="level22" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\level22.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="level13" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\level13.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="box7" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\box7.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -235,17 +235,26 @@
   <data name="cleargem_checked" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\cleargem_checked.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="crystal_checked" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\crystal_checked.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="fruitbazooka" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\fruitbazooka.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="sbox6" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\sbox6.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="min_btn" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\min_btn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="level6" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\level6.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="sbox1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\sbox1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="level25" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\level25.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="livenone" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\livenone.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -277,9 +286,6 @@
   <data name="redgem_checked" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\redgem_checked.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="level10" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\level10.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="level17" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\level17.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -295,6 +301,9 @@
   <data name="crystal_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\crystal_off.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="yelllowgem_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\yelllowgem_off.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="cleargem" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\cleargem.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -303,9 +312,6 @@
   </data>
   <data name="duckstation_on" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\duckstation_on.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="level11" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\level11.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="yelllowgem" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\yelllowgem.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -328,6 +334,9 @@
   <data name="sbox0" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\sbox0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="hammenu1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\hammenu1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="level2" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\level2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -346,20 +355,17 @@
   <data name="box" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\box.gif;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="USCA" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\USCA.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="level26" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\level26.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="doublejump" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\doublejump.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="level25" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\level25.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ap_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ap_off.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="level19" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\level19.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="wumpa8" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\wumpa8.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="wumpa7" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\wumpa7.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -400,8 +406,8 @@
   <data name="tornadospin" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\tornadospin.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="min_btn" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\min_btn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="level19" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\level19.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="tornadospin_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\tornadospin_off.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -430,8 +436,8 @@
   <data name="sbox5" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\sbox5.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="box3" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\box3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="wumpanone" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\wumpanone.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="live9" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\live9.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -445,14 +451,17 @@
   <data name="cleargem_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\cleargem_off.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="relicsapphire" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\relicsapphire.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="ap_on" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ap_on.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="level1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\level1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="yelllowgem_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\yelllowgem_off.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="box3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\box3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="level11" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\level11.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="level12" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\level12.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -463,8 +472,11 @@
   <data name="dingodile" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\dingodile.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="crystal_checked" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\crystal_checked.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="USCA" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\USCA.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="relicsapphire" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\relicsapphire.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ntropy" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ntropy.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -487,8 +499,8 @@
   <data name="box1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\box1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="hammenu1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\hammenu1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="level10" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\level10.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="level9" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\level9.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -505,7 +517,7 @@
   <data name="level16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\level16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="wumpanone" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\wumpanone.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="cleargem_apchecked" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\cleargem_apchecked.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>
