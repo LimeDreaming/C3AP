@@ -27,7 +27,7 @@ class Crash3WebWorld(WebWorld):
 
 def setup_groups():
     item_name_groups = {
-        "Bosses" : {"Tiny Tiger Defeated","Dingodile Defeated","N. Tropy Defeated","N. Gin Defeated","Victory"},
+        "Bosses" : {"Tiny Tiger Defeated Item","Dingodile Defeated Item","N. Tropy Defeated Item","N. Gin Defeated Item"},
         "Crystal" : {"Crystal: Toad Village","Crystal: Under Pressure","Crystal: Orient Express","Crystal: Bone Yard","Crystal: Makin' Waves","Crystal: Gee Wiz",
                       "Crystal: Hang'em High","Crystal: Hog Ride","Crystal: Tomb Time","Crystal: Midnight Run","Crystal: Dino Might!","Crystal: Deep Trouble",
                       "Crystal: High Time","Crystal: Road Crash","Crystal: Double Header","Crystal: Sphynxinator","Crystal: Bye Bye Blimps","Crystal: Tell No Tales",
@@ -40,7 +40,7 @@ def setup_groups():
                        "Clear Gem (Box): Double Header","Clear Gem (Box): Sphynxinator","Clear Gem: Sphynxinator","Clear Gem (Box): Bye Bye Blimps","Clear Gem (Box): Tell No Tales","Clear Gem (Box): Future Frenzy",
                        "Clear Gem: Future Frenzy","Clear Gem (Box): Tomb Wader","Clear Gem (Box): Gone Tomorrow","Clear Gem: Gone Tomorrow","Clear Gem (Box): Orange Asphalt","Clear Gem (Box): Flaming Passion",
                        "Clear Gem (Box): Mad Bombers","Clear Gem (Box): Bug Lite","Clear Gem: Bug Lite","Clear Gem (Box): Ski Crazed","Clear Gem (Box): Area 51?","Clear Gem: Area 51?","Clear Gem (Box): Rings of Power",
-                       "Clear Gem: Rings of Power","Clear Gem (Box): Hot Coco","Clear Gem (Box): Eggipus Rex"},
+                       "Clear Gem: Rings of Power","Clear Gem (Box): Hot Coco","Clear Gem (Box): Eggipus Rex","Clear Gem: 105%"},
 
         "Colored Gems": {"Blue Gem: Tomb Wader", "Green Gem: Flaming Passion", "Red Gem: Deep Trouble", "Yellow Gem: Hang'em High", "Purple Gem: High Time"},
 
@@ -52,10 +52,10 @@ def setup_groups():
                    "Relic: Ski Crazed","Relic: Area 51?","Relic: Rings of Power","Relic: Hot Coco","Relic: Eggipus Rex"
                    },
 
-        "Filler": {"Aku Aku", "Life Bundle", "Wumpa Fruit Bundle"},
-        "Traps": {"Big Crash Trap", "Small Crash Trap", "No Lives Trap", "Jetpack Controls Trap", "Loose Live Trap", "Loose Wumpa Trap"},
+        "Filler": {"Life Bundle", "Wumpa Fruit Bundle"},
+        "Traps": {"Big Crash Trap", "Small Crash Trap", "No Lives Trap", "Loose Live Trap", "Loose Wumpa Trap"},
         "Powerups": {"Body Slam", "Double Jump", "Tornado Spin", "Bazooka", "Crash Dash"},
-        "Gimmicks": {"Tiger", "Baby-T", "Jet Sub", "Jet Ski", "Motorbike", "Biplane Crash", "Biplane Coco"}
+        "Gimmicks": {"Tiger", "Baby-T", "Jet Sub", "Jet Ski", "Motorbike", "Airplane"}
     }
 
     location_name_groups = {
@@ -131,7 +131,7 @@ class Crash3World(World):
     warp_room: list[int] = warpRoomLevelIds
     secret_warp_room_entrance_ids = []
 
-    origin_region_name = "Warp Room 1"
+    origin_region_name = "Menu"
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
@@ -152,8 +152,8 @@ class Crash3World(World):
     def fill_slot_data(self) -> Mapping[str, Any]:
         return {
             "options": self.options.as_dict(
-                "goal_option","infinite_lives", "level_exit_locations","open_gates",
-                "trap_chance", "death_link", "death_range", "powerup_lock", "gimmick_lock"
+                "goal_option","infinite_lives","timetrail",
+                "trap_chance", "death_link", "death_range", "powerup_lock", "gimmick_lock","tiger_lock_logic","baby_t_lock_logic","jet_sub_lock_logic","jet_ski_lock_logic","motorbike_lock_logic","airplane_lock_logic","firefly_lock_logic"
             ),
             "warp_room_destinations": self.warp_room,
             "secret_warp_room_entrances": self.secret_warp_room_entrance_ids,

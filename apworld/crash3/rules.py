@@ -47,18 +47,6 @@ levelNameToGimmick = {
     "Totally Fly": "Fireflies",
 }
 
-def gimmick_option(world: Crash3World, gimmick: str) -> int:
-    match gimmick:
-        case "Jetpack":
-            return int(world.options.jetpack_lock_logic)
-        case "Jetboard":
-            return int(world.options.jetboard_lock_logic)
-        case "Polar":
-            return int(world.options.polar_lock_logic)
-        case "Fireflies":
-            return int(world.options.firefly_lock_logic)
-    return 0
-
 def set_all_rules(world: Crash3World) -> None:
     # In order for AP to generate an item layout that is actually possible for the player to complete,
     # we need to define rules for our Entrances and Locations.
@@ -82,10 +70,9 @@ def set_all_location_rules(world: Crash3World) -> None:
              lambda state: state.has("Green Gem: Flaming Passion", world.player))
     set_rule(world.get_location("Bug Lite: Clear Gem"),
              lambda state: state.has_all(("Red Gem: Deep Trouble","Blue Gem: Tomb Wader","Purple Gem: High Time","Yellow Gem: Hang'em High","Green Gem: Flaming Passion"), world.player))
-    set_rule(world.get_location("Hang'em High: Yellow Gem"),
-             lambda state: state.has_group("Relics", world.player,10))
-    set_rule(world.get_location("Future Frenzy: Clear Gem"),
-             lambda state: state.has_group("Relics", world.player, 20))
+    #set_rule(world.get_location("Hang'em High: Yellow Gem"),lambda state: state.has_group("Relics", world.player,10))
+
+
 
 def set_all_entrance_rules(world: Crash3World) -> None:
 
@@ -99,16 +86,16 @@ def set_all_entrance_rules(world: Crash3World) -> None:
         # set_rule(world.get_entrance("Menu to Warp Room 1"), lambda state: state.has("Crystal", world.player, 0))
 
     set_rule(world.get_entrance("Warp Room 1 to Warp Room 2"),
-                 lambda state: state.has_group("Crystal", world.player, 5) and state.has("Tiny Tiger Defeated", world.player))
+                 lambda state: state.has_group("Crystal", world.player, 5) and state.has("Tiny Tiger Defeated Item", world.player))
 
     set_rule(world.get_entrance("Warp Room 2 to Warp Room 3"),
-                 lambda state: state.has_group("Crystal", world.player, 10) and state.has("Dingodile Defeated", world.player))
+                 lambda state: state.has_group("Crystal", world.player, 10) and state.has("Dingodile Defeated Item", world.player))
 
     set_rule(world.get_entrance("Warp Room 3 to Warp Room 4"),
-                 lambda state: state.has_group("Crystal", world.player, 15) and state.has("N. Tropy Defeated", world.player))
+                 lambda state: state.has_group("Crystal", world.player, 15) and state.has("N. Tropy Defeated Item", world.player))
 
     set_rule(world.get_entrance("Warp Room 4 to Warp Room 5"),
-                 lambda state: state.has_group("Crystal", world.player, 20) and state.has("N. Gin Defeated", world.player))
+                 lambda state: state.has_group("Crystal", world.player, 20) and state.has("N. Gin Defeated Item", world.player))
 
     set_rule(world.get_entrance("Road Crash to Hot Coco"), lambda state: state.has_group("Crystal", world.player, 10))
     set_rule(world.get_entrance("Dino Might! to Eggipus Rex"),lambda state: state.has_group("Crystal", world.player, 10) and state.has("Yellow Gem: Hang'em High",world.player))
@@ -147,11 +134,14 @@ def set_all_entrance_rules(world: Crash3World) -> None:
         return sum(1 for relic in all_relic_names if state.has(relic, world.player)) >= count
 
     # Korrigierte Regeln für die Relic-Tore:
-    set_rule(world.get_entrance("Warp Room 6 to Ski Crazed"), lambda state: state.has_group("Relics", world.player, 5))
-    set_rule(world.get_entrance("Warp Room 6 to Hang'em High"), lambda state: state.has_group("Relics", world.player, 10))
-    set_rule(world.get_entrance("Warp Room 6 to Area 51?"), lambda state: state.has_group("Relics", world.player, 15))
-    set_rule(world.get_entrance("Warp Room 6 to Future Frenzy"), lambda state: state.has_group("Relics", world.player, 20))
-    set_rule(world.get_entrance("Warp Room 6 to Rings of Power"), lambda state: state.has_group("Relics", world.player, 25))
+    set_rule(world.get_entrance("Warp Room 6 to Ski Crazed"), lambda state: state.has_group("Relics", world.player, 3))
+    set_rule(world.get_entrance("Warp Room 6 to Hang'em High Hidden"),
+             lambda state: state.has_group("Relics", world.player, 6))
+    set_rule(world.get_entrance("Warp Room 6 to Area 51?"), lambda state: state.has_group("Relics", world.player, 9))
+    set_rule(world.get_entrance("Warp Room 6 to Future Frenzy Hidden"),
+             lambda state: state.has_group("Relics", world.player, 12))
+    set_rule(world.get_entrance("Warp Room 6 to Rings of Power"),
+             lambda state: state.has_group("Relics", world.player, 15))
 
     # Conditions can depend on event items.
     # set_rule(right_room_to_final_boss_room, lambda state: state.has("Top Left Room Button Pressed", world.player))
@@ -176,8 +166,8 @@ def set_completion_condition(world: Crash3World) -> None:
     # # So lets undo what we just did, and instead set the completion condition to:
     # world.multiworld.completion_condition[world.player] = lambda state: state.has("Victory", world.player)
     if world.options.goal_option == 0:
-        world.multiworld.completion_condition[world.player] = lambda state: (state.has("Victory", world.player) and state.has_group("Bosses",world.player, 5) and state.has_group("Crystal",world.player, 25))
+        world.multiworld.completion_condition[world.player] = lambda state: (state.has("Victory", world.player) and state.has_group("Bosses",world.player, 4) and state.has_group("Crystal",world.player, 25))
     if world.options.goal_option == 1:
-        world.multiworld.completion_condition[world.player] = lambda state: (state.has("Victory100", world.player) and state.has_group("Bosses",world.player, 5) and state.has_group("Crystal",world.player, 25) and state.has_group("Clear Gems",world.player, 37) and state.has_group("Colored Gems",world.player, 5) and state.has_group("Relics",world.player, 28))
+        world.multiworld.completion_condition[world.player] = lambda state: (state.has("Victory100", world.player) and state.has_group("Bosses",world.player, 4) and state.has_group("Crystal",world.player, 25) and state.has_group("Clear Gems",world.player, 37) and state.has_group("Colored Gems",world.player, 5) and state.has_group("Relics",world.player, 28))
     if world.options.goal_option == 2:
-        world.multiworld.completion_condition[world.player] = lambda state: (state.has("Victory105", world.player) and state.has_group("Bosses",world.player, 5) and state.has_group("Crystal",world.player, 25) and state.has_group("Clear Gems",world.player, 40) and state.has_group("Colored Gems",world.player, 5) and state.has_group("Relics",world.player, 30))
+        world.multiworld.completion_condition[world.player] = lambda state: (state.has("Victory105", world.player) and state.has_group("Bosses",world.player, 4) and state.has_group("Crystal",world.player, 25) and state.has_group("Clear Gems",world.player, 40) and state.has_group("Colored Gems",world.player, 5) and state.has_group("Relics",world.player, 30))

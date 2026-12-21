@@ -45,21 +45,25 @@ def create_all_regions(world: Crash3World) -> None:
     for name in levelNameToId:
         regions.append(Region(name, world.player, world.multiworld))
 
-    regions.append(Region("Ski Crazed Hidden", world.player, world.multiworld))
+    #regions.append(Region("Ski Crazed Hidden", world.player, world.multiworld))
     regions.append(Region("Hang'em High Hidden", world.player, world.multiworld))
-    regions.append(Region("Area 51? Hidden", world.player, world.multiworld))
+    #regions.append(Region("Area 51? Hidden", world.player, world.multiworld))
     regions.append(Region("Future Frenzy Hidden", world.player, world.multiworld))
-    regions.append(Region("Rings of Power Hidden", world.player, world.multiworld))
+    #regions.append(Region("Rings of Power Hidden", world.player, world.multiworld))
     # 4. Ziel-Regionen für den Sieg erstellen
-    regions.append(Region("100% Complete", world.player, world.multiworld))
-    regions.append(Region("105% Complete", world.player, world.multiworld))
+    if world.options.goal_option == 0:
+        regions.append(Region("Normal Complete", world.player, world.multiworld))
+    elif world.options.goal_option == 1:
+        regions.append(Region("100% Complete", world.player, world.multiworld))
+    elif world.options.goal_option == 2:
+        regions.append(Region("105% Complete", world.player, world.multiworld))
 
     # Alle Regionen auf einmal in Archipelago registrieren
     world.multiworld.regions += regions
 
 
 def connect_regions(world: Crash3World) -> None:
-    # 1. Verbindung vom Menu zum ersten Warp Room
+
     menu = world.get_region("Menu")
     warp_1 = world.get_region("Warp Room 1")
     menu.connect(warp_1, "Menu to Warp Room 1")
@@ -69,7 +73,7 @@ def connect_regions(world: Crash3World) -> None:
     warp3_level = ["Dino Might!","Deep Trouble","High Time","Road Crash","Double Header"]
     warp4_level = ["Sphynxinator","Bye Bye Blimps","Tell No Tales","Future Frenzy","Tomb Wader"]
     warp5_level = ["Gone Tomorrow","Orange Asphalt","Flaming Passion","Mad Bombers","Bug Lite"]
-    warp6_level = ["Ski Crazed","Hang'em High","Area 51?","Future Frenzy","Rings of Power"]
+    warp6_level = ["Ski Crazed","Hang'em High Hidden","Area 51?","Future Frenzy Hidden","Rings of Power"]
 
     for levelname in warp1_level:
         warp_room = world.get_region("Warp Room 1")
@@ -94,6 +98,7 @@ def connect_regions(world: Crash3World) -> None:
     for levelname in warp6_level:
         warp_room = world.get_region("Warp Room 6")
         warp_room.connect(world.get_region(levelname), "Warp Room 6 to " + levelname)
+
 
     warp_room1 = world.get_region("Warp Room 1")
     warp_room2 = world.get_region("Warp Room 2")
@@ -135,9 +140,14 @@ def connect_regions(world: Crash3World) -> None:
 
 
     # 4. Endbedingungen mit Dr. Neo Cortex verbinden
+
     cortex = world.get_region("Dr. Neo Cortex")
-    cortex.connect(world.get_region("100% Complete"), "Beat Cortex 100%")
-    cortex.connect(world.get_region("105% Complete"), "Beat Cortex 105%")
+    if world.options.goal_option == 0:
+        cortex.connect(world.get_region("Normal Complete"),"Beat Cortex Normal")
+    elif world.options.goal_option == 1:
+        cortex.connect(world.get_region("100% Complete"), "Beat Cortex 100%")
+    elif world.options.goal_option == 2:
+        cortex.connect(world.get_region("105% Complete"), "Beat Cortex 105%")
     # Connect crystal count regions in a chain
 
     # You can then connect the Entrance to the target region.

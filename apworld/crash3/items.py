@@ -51,41 +51,41 @@ ITEM_NAME_TO_ID = {
     "Clear Gem (Box): Under Pressure": 142026,
     "Clear Gem (Box): Orient Express": 142027,
     "Clear Gem (Box): Bone Yard": 142028,
-    "Clear Gem: Bone Yard": 142029,
-    "Clear Gem (Box): Makin' Waves": 142030,
-    "Clear Gem (Box): Gee Wiz": 142031,
-    "Clear Gem (Box): Hang'em High": 142032,
-    "Clear Gem (Box): Hog Ride": 142033,
-    "Clear Gem (Box): Tomb Time": 142034,
-    "Clear Gem: Tomb Time": 142035,
-    "Clear Gem (Box): Midnight Run": 142036,
-    "Clear Gem (Box): Dino Might!": 142037,
-    "Clear Gem: Dino Might!": 142038,
-    "Clear Gem (Box): Deep Trouble": 142039,
-    "Clear Gem (Box): High Time": 142040,
-    "Clear Gem (Box): Road Crash": 142041,
-    "Clear Gem (Box): Double Header": 142042,
-    "Clear Gem (Box): Sphynxinator": 142043,
-    "Clear Gem: Sphynxinator": 142044,
-    "Clear Gem (Box): Bye Bye Blimps": 142045,
-    "Clear Gem (Box): Tell No Tales": 142046,
-    "Clear Gem (Box): Future Frenzy": 142047,
-    "Clear Gem: Future Frenzy": 142048,
-    "Clear Gem (Box): Tomb Wader": 142049,
-    "Clear Gem (Box): Gone Tomorrow": 142050,
-    "Clear Gem: Gone Tomorrow": 142051,
-    "Clear Gem (Box): Orange Asphalt": 142052,
-    "Clear Gem (Box): Flaming Passion": 142053,
-    "Clear Gem (Box): Mad Bombers": 142054,
-    "Clear Gem (Box): Bug Lite": 142055,
-    "Clear Gem: Bug Lite": 142056,
-    "Clear Gem (Box): Ski Crazed": 142057,
-    "Clear Gem (Box): Area 51?": 142058,
-    "Clear Gem: Area 51?": 142059,
-    "Clear Gem (Box): Rings of Power": 142060,
-    "Clear Gem: Rings of Power": 142061,
-    "Clear Gem (Box): Hot Coco": 142062,
-    "Clear Gem (Box): Eggipus Rex": 142063,
+    "Clear Gem (Box): Makin' Waves": 142029,
+    "Clear Gem (Box): Gee Wiz": 142030,
+    "Clear Gem (Box): Hang'em High": 142031,
+    "Clear Gem (Box): Hog Ride": 142032,
+    "Clear Gem (Box): Tomb Time": 142033,
+    "Clear Gem (Box): Midnight Run": 142034,
+    "Clear Gem (Box): Dino Might!": 142035,
+    "Clear Gem (Box): Deep Trouble": 142036,
+    "Clear Gem (Box): High Time": 142037,
+    "Clear Gem (Box): Road Crash": 142038,
+    "Clear Gem (Box): Double Header": 142039,
+    "Clear Gem (Box): Sphynxinator": 142040,
+    "Clear Gem (Box): Bye Bye Blimps": 142041,
+    "Clear Gem (Box): Tell No Tales": 142042,
+    "Clear Gem (Box): Future Frenzy": 142043,
+    "Clear Gem (Box): Tomb Wader": 142044,
+    "Clear Gem (Box): Gone Tomorrow": 142045,
+    "Clear Gem (Box): Orange Asphalt": 142046,
+    "Clear Gem (Box): Flaming Passion": 142047,
+    "Clear Gem (Box): Mad Bombers": 142048,
+    "Clear Gem (Box): Bug Lite": 142049,
+    "Clear Gem (Box): Ski Crazed": 142050,
+    "Clear Gem (Box): Area 51?": 142051,
+    "Clear Gem (Box): Rings of Power": 142052,
+    "Clear Gem (Box): Hot Coco": 142053,
+    "Clear Gem (Box): Eggipus Rex": 142054,
+    "Clear Gem: Bone Yard": 142055,
+    "Clear Gem: Tomb Time": 142056,
+    "Clear Gem: Dino Might!": 142057,
+    "Clear Gem: Sphynxinator": 142058,
+    "Clear Gem: Future Frenzy": 142059,
+    "Clear Gem: Gone Tomorrow": 142060,
+    "Clear Gem: Bug Lite": 142061,
+    "Clear Gem: Area 51?": 142062,
+    "Clear Gem: Rings of Power": 142063,
     "Relic: Toad Village" : 142069,
     "Relic: Under Pressure" : 142070,
     "Relic: Orient Express" : 142071,
@@ -129,7 +129,6 @@ ITEM_NAME_TO_ID = {
     "Big Crash Trap" : 142164,
     "Small Crash Trap" : 142165,
     "No Lives Trap" : 142166,
-    "Jetpack Controls Trap" : 142167,
     "Body Slam" : 142168,
     "Double Jump" : 142169,
     "Tornado Spin" : 142170,
@@ -140,8 +139,8 @@ ITEM_NAME_TO_ID = {
     "Jet Sub": 142175,
     "Jet Ski" : 142176,
     "Motorbike" : 142177,
-    "Biplane Crash" : 142178,
-    "Biplane Coco" : 142179,
+    "Airplane" : 142178,
+    #"Biplane Coco" : 142179,
     "Firefly": 142180,
     #"Crystal": 142181,
     #"Clear Gem": 142182,
@@ -149,6 +148,10 @@ ITEM_NAME_TO_ID = {
     #"Gold Relic": 142184,
     #"Platinum Relic": 142185,
     "Clear Gem: 105%": 142186,
+    "Tiny Tiger Defeated Item": 142187,
+    "Dingodile Defeated Item": 142188,
+    "N. Tropy Defeated Item": 142189,
+    "N. Gin Defeated Item": 142190,
 }
 
 # Items should have a defined default classification.
@@ -261,26 +264,28 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Big Crash Trap" : ItemClassification.trap,
     "Small Crash Trap" : ItemClassification.trap,
     "No Lives Trap" : ItemClassification.trap,
-    #"Jetpack Controls Trap" : ItemClassification.trap,
-    "Body Slam" : ItemClassification.progression,
-    "Double Jump" : ItemClassification.progression,
-    "Tornado Spin" : ItemClassification.progression,
-    "Bazooka" : ItemClassification.progression,
+    "Body Slam" : ItemClassification.useful,
+    "Double Jump" : ItemClassification.useful,
+    "Tornado Spin" : ItemClassification.useful,
+    "Bazooka" : ItemClassification.useful,
     "Crash Dash" : ItemClassification.useful,
     "Tiger" : ItemClassification.progression | ItemClassification.useful,
-    "Baby-T" : ItemClassification.progression | ItemClassification.useful,
-    "Jet Sub" : ItemClassification.progression | ItemClassification.useful,
+    "Baby-T" : ItemClassification.useful,
+    "Jet Sub" : ItemClassification.useful,
     "Jet Ski" : ItemClassification.progression | ItemClassification.useful,
     "Motorbike" : ItemClassification.progression | ItemClassification.useful,
-    "Biplane Crash" : ItemClassification.progression | ItemClassification.useful,
-    "Biplane Coco" : ItemClassification.progression | ItemClassification.useful,
-    "Firefly" : ItemClassification.progression | ItemClassification.useful,
+    "Airplane" : ItemClassification.progression | ItemClassification.useful,
+    "Firefly" : ItemClassification.useful,
     #"Crystal" : ItemClassification.progression,
     #"Clear Gem" : ItemClassification.useful,
     #"Sapphire Relic" : ItemClassification.useful,
     #"Gold Relic" : ItemClassification.useful,
     #"Platinum Relic" : ItemClassification.useful,
     "Clear Gem: 105%" : ItemClassification.progression | ItemClassification.useful,
+    "Tiny Tiger Defeated Item": ItemClassification.progression,
+    "Dingodile Defeated Item": ItemClassification.progression,
+    "N. Tropy Defeated Item": ItemClassification.progression,
+    "N. Gin Defeated Item": ItemClassification.progression,
 }
 
 
@@ -315,8 +320,7 @@ def get_random_filler_item_name(world: Crash3World) -> str:
     if world.random.randint(0, 99) < world.options.trap_chance:
         total_weight = (world.options.small_crash_weight +
                         world.options.big_crash_weight +
-                        world.options.no_lives_weight +
-                        world.options.jetpack_controls_weight)
+                        world.options.no_lives_weight)
         if total_weight > 0:
             random_value = world.random.randint(1, total_weight)
             random_value -= world.options.loose_live_weight
@@ -338,17 +342,30 @@ def get_random_filler_item_name(world: Crash3World) -> str:
     return "Wumpa Fruit Bundle"
 
 
+USEFUL_RELICS_NORMAL = {
+    "Relic: Ski Crazed",
+    "Relic: Area 51?",
+    "Relic: Rings of Power",
+    "Relic: Hot Coco",
+    "Relic: Eggipus Rex",
+}
+
+USEFUL_RELICS_100 = {
+    "Relic: Rings of Power",
+    "Relic: Eggipus Rex",
+}
+
+
 def create_item_with_correct_classification(world: Crash3World, name: str) -> Crash3Item:
-    # Our world class must have a create_item() function that can create any of our items by name at any time.
-    # So, we make this helper function that creates the item by name with the correct classification.
-    # Note: This function's content could just be the contents of world.create_item in world.py directly,
-    # but it seemed nicer to have it in its own function over here in items.py.
     classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
 
-    # It is perfectly normal and valid for an item's classification to differ based on the player's options.
-    # In our case, Health Upgrades are only relevant to logic (and thus labeled as "progression") in hard mode.
-    # if name == "Health Upgrade" and world.options.hard_mode:
-    #     classification = ItemClassification.progression
+    if name.startswith("Relic: "):
+        if world.options.goal_option == 0 and name in USEFUL_RELICS_NORMAL:
+            classification = ItemClassification.useful
+        elif world.options.goal_option == 1 and name in USEFUL_RELICS_100:
+            classification = ItemClassification.useful
+        else:
+            classification = ItemClassification.progression
 
     return Crash3Item(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
@@ -373,9 +390,6 @@ def create_all_items(world: Crash3World) -> None:
         world.create_item("Purple Gem: High Time"),
     ]
 
-
-    #itempool += [world.create_item("Clear Gem: 105%")]
-
     boss_levels = {
         "Tiny Tiger",
         "Dingodile",
@@ -390,8 +404,6 @@ def create_all_items(world: Crash3World) -> None:
             continue
 
         itempool += [world.create_item("Relic: " + level_name)]
-
-
 
     #itempool += [world.create_item("Aku Aku")]
 
@@ -415,21 +427,19 @@ def create_all_items(world: Crash3World) -> None:
         itempool += [world.create_item("Crash Dash")]
 
     if world.options.gimmick_lock:
-        if world.options.tiger_lock_logic != 0:
+        if world.options.tiger_lock_logic:
             itempool += [world.create_item("Tiger")]
-        if world.options.baby_t_lock_logic != 0:
+        if world.options.baby_t_lock_logic:
             itempool += [world.create_item("Baby-T")]
-        if world.options.jet_sub_lock_logic != 0:
+        if world.options.jet_sub_lock_logic:
             itempool += [world.create_item("Jet Sub")]
-        if world.options.jet_ski_lock_logic != 0:
+        if world.options.jet_ski_lock_logic:
             itempool += [world.create_item("Jet Ski")]
-        if world.options.motorbike_lock_logic != 0:
+        if world.options.motorbike_lock_logic:
             itempool += [world.create_item("Motorbike")]
-        if world.options.biplane_crash_lock_logic != 0:
-            itempool += [world.create_item("Biplane Crash")]
-        if world.options.biplane_coco_lock_logic != 0:
-            itempool += [world.create_item("Biplane Coco")]
-        if world.options.firefly_lock_logic != 0:
+        if world.options.airplane_lock_logic:
+            itempool += [world.create_item("Airplane")]
+        if world.options.firefly_lock_logic:
             itempool += [world.create_item("Firefly")]
 
     #if world.options.level_items_as_items:

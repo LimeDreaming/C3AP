@@ -56,6 +56,8 @@ levelNameToId = {
     
     "Hot Coco": 0x27,
     "Eggipus Rex": 0x26,
+
+
 }
 
 # gets the name of the level with that level ID. array where the index is the level ID you want. level IDs cannot go above 0x3F (63).
@@ -96,7 +98,7 @@ LOCATION_NAME_TO_ID = {
     "Makin' Waves: Gold Relic": 142124,
     "Makin' Waves: Platinum Relic": 142125,
 
-    "Tiny Tiger Defeated": 142126,
+
 
     "Gee Wiz: Crystal": 142127,
     "Gee Wiz: Clear Gem (Box Gem)": 142128,
@@ -130,7 +132,7 @@ LOCATION_NAME_TO_ID = {
     "Midnight Run: Gold Relic": 142152,
     "Midnight Run: Platinum Relic": 142153,
 
-    "Dingodile Defeated": 142154,
+
 
     "Dino Might!: Crystal": 142155,
     "Dino Might!: Clear Gem (Box Gem)": 142156,
@@ -166,7 +168,7 @@ LOCATION_NAME_TO_ID = {
     "Double Header: Gold Relic": 142182,
     "Double Header: Platinum Relic": 142183,
 
-    "N. Tropy Defeated": 142184,
+
 
     "Sphynxinator: Crystal": 142185,
     "Sphynxinator: Clear Gem (Box Gem)": 142186,
@@ -202,7 +204,7 @@ LOCATION_NAME_TO_ID = {
     "Tomb Wader: Gold Relic": 142212,
     "Tomb Wader: Platinum Relic": 142213,
 
-    "N. Gin Defeated": 142214,
+
 
     "Gone Tomorrow: Crystal": 142215,
     "Gone Tomorrow: Clear Gem (Box Gem)": 142216,
@@ -308,6 +310,12 @@ LOCATION_NAME_TO_ID = {
     # Secret Levels
     "Hot Coco: Secret Exit": 142296,
     "Eggipus Rex: Secret Exit": 142297,
+
+    #"105% Gem": 142298,
+    "Tiny Tiger Done": 142299,
+    "Dingodile Done": 142300,
+    "N. Tropy Done": 142301,
+    "N. Gin Done": 142302,
 }
 
 # for easier lookup during location group setup
@@ -334,49 +342,75 @@ def create_all_locations(world: Crash3World) -> None:
     create_events(world)
 
 
+HANGEM_HIGH_HIDDEN_LOCATIONS: set[str] = {
+    "Hang'em High: Yellow Gem",
+}
+
+FUTURE_FRENZY_HIDDEN_LOCATIONS: set[str] = {
+    "Future Frenzy: Clear Gem",
+}
+
+
+def get_target_region_name(level_name: str, location_name: str) -> str:
+    if level_name == "Hang'em High" and location_name in HANGEM_HIGH_HIDDEN_LOCATIONS:
+        return "Hang'em High Hidden"
+    if level_name == "Future Frenzy" and location_name in FUTURE_FRENZY_HIDDEN_LOCATIONS:
+        return "Future Frenzy Hidden"
+    return level_name
+
+
 def create_regular_locations(world: Crash3World) -> None:
     locations = LOCATION_NAME_TO_ID.keys()
     for name in levelNameToId:
-        region = world.get_region(name)
         for location in locations:
             if name in location:
-                if not world.options.level_exit_locations and "Regular Exit" in location:
+                if not world.options.timetrail == 0 and "Sapphire" in location:
                     continue
-                
+
+                if not world.options.timetrail == 1 and "Gold" in location:
+                    continue
+
+                if not world.options.timetrail == 2 and "Platinum" in location:
+                    continue
+
+                target_region_name = get_target_region_name(name, location)
+                region = world.get_region(target_region_name)
+
                 new_location = Crash3Location(
-                    world.player, 
-                    location, 
-                    world.location_name_to_id[location], 
-                    region
+                    world.player,
+                    location,
+                    world.location_name_to_id[location],
+                    region,
                 )
                 region.locations.append(new_location)
 
 
 def create_events(world: Crash3World) -> None:
     world.get_region("Tiny Tiger").add_event(
-        "Tiny Tiger Defeated", "Tiny Tiger Defeated", location_type=Crash3Location, item_type=items.Crash3Item
+        "Tiny Tiger Defeated", "Tiny Tiger Defeated Item", location_type=Crash3Location, item_type=items.Crash3Item
     )
 
     world.get_region("Dingodile").add_event(
-        "Dingodile Defeated", "Dingodile Defeated", location_type=Crash3Location, item_type=items.Crash3Item
+        "Dingodile Defeated", "Dingodile Defeated Item", location_type=Crash3Location, item_type=items.Crash3Item
     )
 
     world.get_region("N. Tropy").add_event(
-        "N. Tropy Defeated", "N. Tropy Defeated", location_type=Crash3Location, item_type=items.Crash3Item
+        "N. Tropy Defeated", "N. Tropy Defeated Item", location_type=Crash3Location, item_type=items.Crash3Item
     )
 
     world.get_region("N. Gin").add_event(
-        "N. Gin Defeated", "N. Gin Defeated", location_type=Crash3Location, item_type=items.Crash3Item
+        "N. Gin Defeated", "N. Gin Defeated Item", location_type=Crash3Location, item_type=items.Crash3Item
     )
 
-    world.get_region("Dr. Neo Cortex").add_event(
-        "Dr. Neo Cortex Defeated", "Victory", location_type=Crash3Location, item_type=items.Crash3Item
-    )
-
-    world.get_region("100% Complete").add_event(
-        "Game Completed", "Victory100", location_type=Crash3Location, item_type=items.Crash3Item
-    )
-
-    world.get_region("105% Complete").add_event(
-        "Game Over Completed", "Victory105", location_type=Crash3Location, item_type=items.Crash3Item
-    )
+    if world.options.goal_option == 0:
+        world.get_region("Dr. Neo Cortex").add_event(
+            "Dr. Neo Cortex Defeated", "Victory", location_type=Crash3Location, item_type=items.Crash3Item
+        )
+    elif world.options.goal_option == 1:
+        world.get_region("100% Complete").add_event(
+            "Game Completed", "Victory100", location_type=Crash3Location, item_type=items.Crash3Item
+        )
+    elif world.options.goal_option == 2:
+        world.get_region("105% Complete").add_event(
+            "Game Over Completed", "Victory105", location_type=Crash3Location, item_type=items.Crash3Item
+        )

@@ -36,32 +36,17 @@ class Goal(Choice):
 
     default = option_normal
 
+class SinglePlayer(Toggle):
+    """
+    You can die but your live counter is frozen
+    """
+    display_name = "Singleplay?"
+
 class InfiniteLives(Toggle):
     """
     You can die but your live counter is frozen
     """
     display_name = "Infinite Lives [W.I.P You can test it!]"
-
-class LevelExitLocations(Toggle):
-    """
-    Add all 27-30 level exits as checks into the pool
-    These are distinct from the secret exit checks
-    """
-    display_name = "Level Exit Locations"
-
-class LevelItemsAsItems(Toggle):
-    """
-    Crystal and Gem will be seprated to their levels
-    Example [Toad Village: Crystal] and not just Crystal
-    """
-    display_name = "Level Item as Items [Disabled]"
-
-class AllOpen(Toggle):
-    """
-        All Electricfences are open?!
-        Recommend for Singleplay!
-        """
-    display_name = "Gates open [Disabled]"
 
 class DeathLinkRange(Range):
     """
@@ -169,31 +154,21 @@ class CollectByCheck(Toggle):
 
     default = option_disabled
 
-class RelicAsCheck(Toggle):
+class TimeTrail(Choice):
     """
-        This enables the Relics as Items and Checks.
+        Choice what Time Trail you want for checks!
+        Sapphire Easy Mode
+        Gold Medium Mode
+        Platinum Hard Mode
+        All Extrem Mode
     """
-    display_name = "Relic As Checks [Disabled]"
+    display_name = "Time Trial Option"
 
-    option_disabled = 0
-    option_enabled = 1
+    option_sapphire = 0
+    option_gold = 1
+    option_platinum = 2
 
-    default = option_enabled
-
-class RelicType(Choice):
-    """
-    Choose what type of Relic Items you want!
-    Normal: All Relics types are on Sapphire, Gold and Platinum
-    Sapphire: Only Sapphire Relics are Items and Checks.
-    Gold: Only Gold Relics are Items and Checks.
-    """
-    display_name = "Relic Type [Disabled]"
-
-    option_normal = 0
-    option_sapphire = 1
-    option_gold = 2
-
-    default = option_normal
+    default = option_sapphire
 
 class PowerupLock(Toggle):
     """
@@ -232,7 +207,7 @@ class GimmickLock(Toggle):
     """
     display_name = "Gimmick Lock [Disabled]"
 
-class TigerLockLogic(Choice):
+class TigerLockLogic(Toggle):
     """
     -Note: Playing Jetpack levels without the Jetpack can sometimes crash the game-
     Normal: puts most of the wumpa fruit in logic
@@ -240,30 +215,16 @@ class TigerLockLogic(Choice):
     """
     display_name = "Tiger Lock Logic"
 
-    option_disabled = 0
-    option_basic = 1
-    option_normal = 2
-    option_lunatic = 3
 
-    default = option_basic
-
-
-class BabyTLockLogic(Choice):
+class BabyTLockLogic(Toggle):
     """
     Normal: a few wumpa fruit are put in logic along with the Air Crash secret exit
     Nothing crazy is possible, so normal is equivalent to lunatic
     """
     display_name = "Baby-T Lock Logic"
 
-    option_disabled = 0
-    option_basic = 1
-    option_normal = 2
-    #option_lunatic = 3
 
-    default = option_basic
-
-
-class JetSubLockLogic(Choice):
+class JetSubLockLogic(Toggle):
     """
     -Note: Playing Polar levels without Polar can sometimes crash the game-
     Normal: Bear It wumpa fruit and Un-Bearable wumpa fruit up to the Polar section are in logic
@@ -271,14 +232,7 @@ class JetSubLockLogic(Choice):
     """
     display_name = "Jet Sub Lock Logic"
 
-    option_disabled = 0
-    option_basic = 1
-    option_normal = 2
-    option_lunatic = 3
-
-    default = option_basic
-
-class JetSkiLockLogic(Choice):
+class JetSkiLockLogic(Toggle):
     """
     -Note: Playing Polar levels without Polar can sometimes crash the game-
     Normal: Bear It wumpa fruit and Un-Bearable wumpa fruit up to the Polar section are in logic
@@ -286,14 +240,8 @@ class JetSkiLockLogic(Choice):
     """
     display_name = "Jet Ski Lock Logic"
 
-    option_disabled = 0
-    option_basic = 1
-    option_normal = 2
-    option_lunatic = 3
 
-    default = option_basic
-
-class MotorbikeLockLogic(Choice):
+class MotorbikeLockLogic(Toggle):
     """
     -Note: Playing Polar levels without Polar can sometimes crash the game-
     Normal: Bear It wumpa fruit and Un-Bearable wumpa fruit up to the Polar section are in logic
@@ -301,14 +249,7 @@ class MotorbikeLockLogic(Choice):
     """
     display_name = "Motorbike Lock Logic"
 
-    option_disabled = 0
-    option_basic = 1
-    option_normal = 2
-    option_lunatic = 3
-
-    default = option_basic
-
-class BiplaneCrashLockLogic(Choice):
+class AirplaneLockLogic(Toggle):
     """
     -Note: Playing Polar levels without Polar can sometimes crash the game-
     Normal: Bear It wumpa fruit and Un-Bearable wumpa fruit up to the Polar section are in logic
@@ -316,51 +257,19 @@ class BiplaneCrashLockLogic(Choice):
     """
     display_name = "Biplane Crash Lock Logic"
 
-    option_disabled = 0
-    option_basic = 1
-    option_normal = 2
-    option_lunatic = 3
-
-    default = option_basic
-
-class BiplaneCocoLockLogic(Choice):
-    """
-    -Note: Playing Polar levels without Polar can sometimes crash the game-
-    Normal: Bear It wumpa fruit and Un-Bearable wumpa fruit up to the Polar section are in logic
-    Lunatic: Everything except the Totally Bear box gem is in logic
-    """
-    display_name = "Biplane Coco Lock Logic"
-
-    option_disabled = 0
-    option_basic = 1
-    option_normal = 2
-    option_lunatic = 3
-
-    default = option_basic
-
-class FireflyLockLogic(Choice):
+class FireflyLockLogic(Toggle):
     """
     Normal: 3 wumpa fruit are available (nothing in the dark is in logic)
     Lunatic: Everything (except very missable and un-fun wumpa fruit) is in logic
     """
     display_name = "Firefly Lock Logic"
 
-    option_disabled = 0
-    option_basic = 1
-    option_normal = 2
-    option_lunatic = 3
-
-    default = option_basic
-
 # # We must now define a dataclass inheriting from PerGameCommonOptions that we put all our options in.
 # # This is in the format "option_name_in_snake_case: OptionClassName".
 @dataclass
 class Crash3Options(PerGameCommonOptions):
 
-    level_exit_locations: LevelExitLocations
-    level_items_as_items: LevelItemsAsItems
     infinite_lives : InfiniteLives
-    open_gates: AllOpen
     death_link: DeathLink
     death_range : DeathLinkRange
     goal_option: Goal
@@ -373,9 +282,10 @@ class Crash3Options(PerGameCommonOptions):
     big_crash_weight: BigCrashTrapWeight
     # big_crash_size: BigCrashSize
     no_lives_weight: NoLivesTrapWeight
+    singleplay : SinglePlayer
 
-    relicaschecks: RelicAsCheck
-    relictype: RelicType
+
+    timetrail : TimeTrail
     powerup_lock: PowerupLock
     gimmick_lock: GimmickLock
     tiger_lock_logic: TigerLockLogic
@@ -383,8 +293,7 @@ class Crash3Options(PerGameCommonOptions):
     jet_sub_lock_logic: JetSubLockLogic
     jet_ski_lock_logic: JetSkiLockLogic
     motorbike_lock_logic: MotorbikeLockLogic
-    biplane_crash_lock_logic: BiplaneCrashLockLogic
-    biplane_coco_lock_logic: BiplaneCocoLockLogic
+    airplane_lock_logic: AirplaneLockLogic
     firefly_lock_logic: FireflyLockLogic
 
 #
@@ -392,7 +301,7 @@ class Crash3Options(PerGameCommonOptions):
 option_groups = [
     OptionGroup(
         "InGame Settings",
-        [InfiniteLives, LevelExitLocations]
+        [InfiniteLives]
     ),
     OptionGroup(
       "DeathLink",
@@ -408,7 +317,7 @@ option_groups = [
     ),
     OptionGroup(
         "Gimmick Lock",
-        [GimmickLock, TigerLockLogic, BabyTLockLogic, JetSubLockLogic, JetSkiLockLogic, MotorbikeLockLogic, BiplaneCrashLockLogic, BiplaneCocoLockLogic, FireflyLockLogic],
+        [GimmickLock, TigerLockLogic, BabyTLockLogic, JetSubLockLogic, JetSkiLockLogic, MotorbikeLockLogic, AirplaneLockLogic, FireflyLockLogic],
     ),
 ]
 
