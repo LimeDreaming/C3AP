@@ -45,7 +45,7 @@ You may upload this to [the Archipelago website](https://archipelago.gg/uploads)
 
 ### Setting Up Crash Bandicoot: Warped for Archipelago
 
-1. Download the C3AP-Client-PreAlpha-v0.1.zip and crash3.apworld from the GitHub page linked above.
+1. Download the C3AP-Client-PreAlpha-v0.3.zip and crash3.apworld from the GitHub page linked above.
 2. Double click the apworld to install to your Archipelago installation.
 3. Open Duckstation and load into Crash Bandicoot: Warped.
 4. In Duckstation, navigate to Settings > Game Properties > Console and select "Interpreter" under "Execution Mode".
@@ -66,14 +66,12 @@ You may upload this to [the Archipelago website](https://archipelago.gg/uploads)
 
 ## What is NOT working / Not implemented yet:
 
-  Power-up items are not yet included in the game.
+  DeathLink is not working yet
 
-  Several options from the .apworld configuration are not functional yet (specifically Gimmicks, Power-ups, DeadLink, and Traps are currently unavailable).
+  Several options from the .apworld configuration are not functional yet (specifically DeadLink, and Traps are currently unavailable).
 
 ## Known Issues & What needs to be tested:
 
-  Boss Unlock: If you have collected 5 or more crystals, you currently need to enter a level briefly and then exit back out to unlock the boss button.
-
-  Goals: We still need to verify and test whether the game goals are functioning correctly.
+  Goals: Only goal 105% is not working yet.
 
 Have fun testing and helping out!
